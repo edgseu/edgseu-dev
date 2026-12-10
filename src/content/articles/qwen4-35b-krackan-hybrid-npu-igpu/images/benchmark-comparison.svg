@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Benchmark comparison of Stock llama.cpp Vulkan, FastFlowLM NPU, and kq4_server Hybrid across prefill throughput, decode throughput, and peak GPU temperature">
-  <rect x="0" y="0" width="960" height="520" rx="16" fill="#0f172a"/>
-  <rect x="1" y="1" width="958" height="518" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Benchmark comparison of Stock llama.cpp Vulkan, FastFlowLM NPU, and kq4_server Hybrid across prefill throughput, decode throughput, and peak GPU temperature">
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="958" height="538" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
 
   <text x="32" y="42" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Verified Benchmarks: Ryzen AI 7 350 (32 GB, Performance Profile)</text>
   <text x="32" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">Stock llama.cpp Vulkan (a4e4ef8) vs FastFlowLM v1.0.16 HRX NPU vs kq4_server Hybrid</text>
@@ -15,75 +15,77 @@
   <rect x="492" y="78" width="14" height="14" rx="3" fill="#10b981"/>
   <text x="512" y="90" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">kq4_server Hybrid (Q4NX + Q8_0 KV, 64K)</text>
 
-  <!-- Panel A: Prefill Throughput -->
-  <rect x="32" y="108" width="440" height="226" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Panel A: Prefill Throughput (x=32..472, width=440) -->
+  <rect x="32" y="108" width="440" height="244" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
   <text x="48" y="134" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">A. Long-Context Prefill (tok/s, higher is better)</text>
 
-  <!-- 8.7K Group -->
+  <!-- 8.7K Group (bar start x=130, scale ~0.34 px per tok/s, max 597.9 -> 203 px) -->
   <text x="48" y="162" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">8.7K Prompt</text>
-  <rect x="136" y="149" width="141" height="18" rx="4" fill="#64748b"/>
-  <text x="284" y="162" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">324.5 tok/s</text>
+  <rect x="130" y="149" width="110" height="18" rx="4" fill="#64748b"/>
+  <text x="247" y="162" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">324.5 tok/s</text>
 
-  <rect x="136" y="172" width="184" height="18" rx="4" fill="#38bdf8"/>
-  <text x="327" y="185" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="11">423.5 tok/s</text>
+  <rect x="130" y="172" width="144" height="18" rx="4" fill="#38bdf8"/>
+  <text x="281" y="185" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="11">423.5 tok/s</text>
 
-  <rect x="136" y="195" width="260" height="18" rx="4" fill="#10b981"/>
-  <text x="403" y="208" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">597.9</text>
+  <rect x="130" y="195" width="203" height="18" rx="4" fill="#10b981"/>
+  <text x="340" y="208" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">597.9 tok/s</text>
 
   <!-- 32K Group -->
   <text x="48" y="246" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">32K Prompt</text>
-  <rect x="136" y="233" width="128" height="18" rx="4" fill="#64748b"/>
-  <text x="271" y="246" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">295.5 tok/s (110.9s)</text>
+  <rect x="130" y="233" width="100" height="18" rx="4" fill="#64748b"/>
+  <text x="237" y="246" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">295.5 (110.9s)</text>
 
-  <rect x="136" y="256" width="240" height="18" rx="4" fill="#059669"/>
-  <text x="383" y="269" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">552.8 (c=1536)</text>
+  <rect x="130" y="256" width="188" height="18" rx="4" fill="#059669"/>
+  <text x="325" y="269" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">552.8 (c=1536)</text>
 
-  <rect x="136" y="279" width="254" height="18" rx="4" fill="#10b981"/>
-  <text x="397" y="292" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">583.4 (c=2048)</text>
+  <rect x="130" y="279" width="198" height="18" rx="4" fill="#10b981"/>
+  <text x="335" y="292" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">583.4 (c=2048)</text>
 
-  <text x="48" y="320" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Note: FastFlowLM was tested at 16K ctx. kq4_server e2e at 32K: 515.9 (c=1536) and 543.1 tok/s (c=2048).</text>
+  <text x="48" y="320" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">FastFlowLM was tested at 16K ctx (32K N/A).</text>
+  <text x="48" y="336" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">kq4_server 32K e2e: 515.9 (c=1536), 543.1 tok/s (c=2048).</text>
 
-  <!-- Panel B: Decode Throughput -->
-  <rect x="488" y="108" width="440" height="226" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Panel B: Decode Throughput (x=488..928, width=440) -->
+  <rect x="488" y="108" width="440" height="244" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
   <text x="504" y="134" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">B. Token Generation (tok/s, higher is better)</text>
 
-  <text x="504" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">FLM NPU (no MTP)</text>
-  <rect x="652" y="151" width="99" height="18" rx="4" fill="#38bdf8"/>
-  <text x="758" y="164" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="11">15.57 tok/s</text>
+  <!-- bar start x=646, scale 4.8 px per tok/s, max 37.69 -> 181 px (ends at 827, leaves 101 px for label) -->
+  <text x="504" y="168" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">FLM NPU (no MTP)</text>
+  <rect x="646" y="155" width="75" height="18" rx="4" fill="#38bdf8"/>
+  <text x="728" y="168" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="11">15.57 tok/s</text>
 
-  <text x="504" y="192" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">llama.cpp Raw</text>
-  <rect x="652" y="179" width="174" height="18" rx="4" fill="#64748b"/>
-  <text x="833" y="192" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">27.38 tok/s</text>
+  <text x="504" y="198" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">llama.cpp Raw</text>
+  <rect x="646" y="185" width="131" height="18" rx="4" fill="#64748b"/>
+  <text x="784" y="198" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">27.38 tok/s</text>
 
-  <text x="504" y="220" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">llama.cpp MTP (8.7K)</text>
-  <rect x="652" y="207" width="214" height="18" rx="4" fill="#94a3b8"/>
-  <text x="873" y="220" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="11">33.65</text>
+  <text x="504" y="228" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">llama.cpp MTP (8.7K)</text>
+  <rect x="646" y="215" width="162" height="18" rx="4" fill="#94a3b8"/>
+  <text x="815" y="228" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="11">33.65 tok/s</text>
 
-  <text x="504" y="248" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">kq4 Sampled MTP</text>
-  <rect x="652" y="235" width="206" height="18" rx="4" fill="#059669"/>
-  <text x="865" y="248" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">32.37</text>
+  <text x="504" y="258" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">kq4 Sampled MTP</text>
+  <rect x="646" y="245" width="155" height="18" rx="4" fill="#059669"/>
+  <text x="808" y="258" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">32.37 tok/s</text>
 
-  <text x="504" y="276" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">kq4 Greedy MTP</text>
-  <rect x="652" y="263" width="240" height="18" rx="4" fill="#10b981"/>
-  <text x="897" y="276" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">37.7</text>
+  <text x="504" y="288" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">kq4 Greedy MTP</text>
+  <rect x="646" y="275" width="181" height="18" rx="4" fill="#10b981"/>
+  <text x="834" y="288" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11" font-weight="700">37.69 tok/s</text>
 
-  <text x="504" y="304" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">kq4 at 64K Boundary</text>
-  <rect x="652" y="291" width="187" height="18" rx="4" fill="#047857"/>
-  <text x="846" y="304" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">29.34 tok/s</text>
+  <text x="504" y="318" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">kq4 at 64K Boundary</text>
+  <rect x="646" y="305" width="141" height="18" rx="4" fill="#047857"/>
+  <text x="794" y="318" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="11">29.34 tok/s</text>
 
   <!-- Panel C: Peak GPU Temperature -->
-  <rect x="32" y="352" width="896" height="138" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="48" y="378" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">C. Peak GPU Temperature Under Long Prefill (lower is cooler)</text>
+  <rect x="32" y="370" width="896" height="140" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="48" y="396" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">C. Peak GPU Temperature Under Long Prefill (lower is cooler)</text>
 
-  <text x="48" y="408" fill="#fca5a5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">llama.cpp Vulkan (52.9W peak)</text>
-  <rect x="272" y="395" width="516" height="20" rx="4" fill="#ef4444"/>
-  <text x="798" y="409" fill="#fecaca" font-family="ui-monospace, monospace" font-size="12" font-weight="700">85 to 86 C</text>
+  <text x="48" y="428" fill="#fca5a5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">llama.cpp Vulkan (52.9W peak)</text>
+  <rect x="272" y="415" width="516" height="20" rx="4" fill="#ef4444"/>
+  <text x="798" y="429" fill="#fecaca" font-family="ui-monospace, monospace" font-size="12" font-weight="700">85 to 86 C</text>
 
-  <text x="48" y="438" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">FastFlowLM NPU (33.3W avg)</text>
-  <rect x="272" y="425" width="312" height="20" rx="4" fill="#38bdf8"/>
-  <text x="594" y="439" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="12">52.0 C</text>
+  <text x="48" y="458" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">FastFlowLM NPU (33.3W avg)</text>
+  <rect x="272" y="445" width="312" height="20" rx="4" fill="#38bdf8"/>
+  <text x="594" y="459" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="12">52.0 C</text>
 
-  <text x="48" y="468" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">kq4_server Hybrid (32.6K prefill)</text>
-  <rect x="272" y="455" width="318" height="20" rx="4" fill="#10b981"/>
-  <text x="600" y="469" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">50 to 53 C (33 C cooler than Vulkan)</text>
+  <text x="48" y="488" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">kq4_server Hybrid (32.6K prefill)</text>
+  <rect x="272" y="475" width="318" height="20" rx="4" fill="#10b981"/>
+  <text x="600" y="489" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="12" font-weight="700">50 to 53 C (33 C cooler than Vulkan)</text>
 </svg>
