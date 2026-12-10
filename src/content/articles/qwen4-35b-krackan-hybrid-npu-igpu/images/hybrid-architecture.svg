@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Krackan Qwen4 hybrid inference pipeline combining XDNA 2 NPU prefill, shared DMA-BUF weight slabs, Radeon 860M Vulkan 1.4 decode, and io_uring O_DIRECT NVMe Engram streaming">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="958" height="538" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <text x="32" y="42" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Krackan Qwen4 Hybrid Engine Architecture</text>
+  <text x="32" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">Ryzen AI 7 350 (32 GB LPDDR5X-8000) | Zero weight duplication across XDNA 2 NPU and RDNA 3.5 iGPU</text>
+
+  <!-- Tier 1: Phase 1 Prefill -->
+  <rect x="32" y="88" width="276" height="278" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="32" y="88" width="276" height="36" rx="12" fill="#0c4a6e"/>
+  <rect x="32" y="112" width="276" height="12" fill="#0c4a6e"/>
+  <text x="48" y="111" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">PHASE 1: INGEST AND PREFILL</text>
+
+  <rect x="48" y="138" width="244" height="106" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+  <text x="60" y="160" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">XDNA 2 NPU (8x4 AIE2P Tiles)</text>
+  <text x="60" y="180" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Direct /dev/accel/accel0 ioctls</text>
+  <text x="60" y="198" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">prefill_overlay.xclbin (50 TOPS)</text>
+  <text x="60" y="216" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">553 to 635 tok/s at 50 to 53 C</text>
+  <text x="60" y="233" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Zero XRT or libhrx import overhead</text>
+
+  <rect x="48" y="256" width="244" height="94" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="60" y="278" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Zen 5 AVX512-BF16 Glue</text>
+  <text x="60" y="298" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">_mm512_dpbf16_ps + NT stores</text>
+  <text x="60" y="316" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">L1-resident 16 KiB striped GDN</text>
+  <text x="60" y="334" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">hc=4, QSA, PLE without GPU sync</text>
+
+  <!-- Tier 2: Shared Zero-Copy Memory -->
+  <rect x="342" y="88" width="276" height="278" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="342" y="88" width="276" height="36" rx="12" fill="#3b0764"/>
+  <rect x="342" y="112" width="276" height="12" fill="#3b0764"/>
+  <text x="358" y="111" fill="#f3e8ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">ZERO-COPY UNIFIED MEMORY</text>
+
+  <rect x="358" y="138" width="244" height="106" rx="8" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="370" y="160" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">AMDXDNA_BO_SHMEM → DMA-BUF</text>
+  <text x="370" y="180" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Single Q4NX packed layout (21.78 GiB)</text>
+  <text x="370" y="198" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">15 slabs, max 1.734 GiB each (≤ 4 GiB)</text>
+  <text x="370" y="216" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">98.74 GB/s GPU read (92.1% GTT)</text>
+  <text x="370" y="233" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">pread + POSIX_FADV_DONTNEED</text>
+
+  <rect x="358" y="256" width="244" height="94" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="370" y="278" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Native GTT State (107.15 GB/s)</text>
+  <text x="370" y="298" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Planar Q8_0 64K KV (576 B/tok)</text>
+  <text x="370" y="316" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">2-slot FP32 Prefix Cache (63.1 MiB)</text>
+  <text x="370" y="334" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">blk.40 MTP weights (852 MiB, Row-SoA)</text>
+
+  <!-- Tier 3: Phase 2 Decode -->
+  <rect x="652" y="88" width="276" height="278" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="652" y="88" width="276" height="36" rx="12" fill="#064e3b"/>
+  <rect x="652" y="112" width="276" height="12" fill="#064e3b"/>
+  <text x="668" y="111" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">PHASE 2: DECODE AND MTP</text>
+
+  <rect x="668" y="138" width="244" height="106" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <text x="680" y="160" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Radeon 860M Vulkan 1.4 (gfx1152)</text>
+  <text x="680" y="180" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Descriptorless BDA Wave32 shaders</text>
+  <text x="680" y="198" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">GPU radix top-k (0.047 ms at 32K)</text>
+  <text x="680" y="216" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Q2_1 scan → Top-512 Q8_0 rerank</text>
+  <text x="680" y="233" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Skips 8.1% q8_to_npu zero-tail</text>
+
+  <rect x="668" y="256" width="244" height="94" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="680" y="278" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Inline blk.40 Speculative Decode</text>
+  <text x="680" y="298" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">37.69 tok/s greedy (79.2% accept)</text>
+  <text x="680" y="316" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">32.37 tok/s lossless stochastic</text>
+  <text x="680" y="334" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">29.34 tok/s at 64K boundary</text>
+
+  <!-- Horizontal arrows between tiers -->
+  <line x1="308" y1="227" x2="338" y2="227" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+  <line x1="618" y1="227" x2="648" y2="227" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Bottom Bar: Off-RAM io_uring O_DIRECT -->
+  <rect x="32" y="394" width="896" height="114" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="32" y="394" width="896" height="32" rx="12" fill="#451a03"/>
+  <rect x="32" y="414" width="896" height="12" fill="#451a03"/>
+  <text x="48" y="415" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">OFF-RAM STORAGE PATH: NVMe io_uring O_DIRECT (ZERO PAGE-CACHE BLOAT)</text>
+
+  <text x="48" y="448" fill="#fbbf24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Engram Q8_0 (20.27 GiB) + embed_bf16.kq4 (947 MiB)</text>
+  <text x="48" y="468" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">16 bigram/trigram hashes in Zen 5 AVX-512 → aligned 4K/8K reads (RING_DEPTH=256) + 64 MiB Hot-LRU (0.79 us hit)</text>
+  <text x="48" y="489" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Avg random lookup: 227.9 us (p50 213.0 us) | Prefetched before blk.0 compute → 0.01 to 0.094 ms GPU wait at blk.1 PLE</text>
+
+  <!-- Upward arrows from io_uring to Phase 1 and Phase 2 -->
+  <line x1="170" y1="394" x2="170" y2="370" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <line x1="790" y1="394" x2="790" y2="370" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+</svg>

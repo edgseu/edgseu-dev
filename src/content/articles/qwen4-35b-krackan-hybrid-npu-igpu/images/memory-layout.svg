@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Memory budget breakdown showing 21.35 GiB resident RAM inside 30.48 GiB Linux RAM and 21.22 GiB off-RAM weights streamed via io_uring O_DIRECT">
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="958" height="498" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <text x="32" y="42" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">32 GB APU Memory Budget: Resident RAM vs Off-RAM O_DIRECT</text>
+  <text x="32" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">30.48 GiB Linux-visible RAM (25.50 GiB GPU+GTT cap) | Zero swap, zero OS page-cache bloat at 64K context</text>
+
+  <!-- Left Column: Resident RAM (30.48 GiB total) -->
+  <rect x="32" y="88" width="440" height="380" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="48" y="116" fill="#e0f2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Resident Unified RAM (30.48 GiB Total)</text>
+  <text x="48" y="135" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Model VmRSS: 21.33 to 21.42 GiB (VmHWM 21.85 GiB, 0 swap)</text>
+
+  <!-- Stacked bar: 30.48 GiB = 305 px (10 px per GiB) -->
+  <!-- OS + Desktop Headroom: ~9.13 GiB -> 91 px -->
+  <rect x="52" y="152" width="160" height="91" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+  <text x="132" y="194" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">OS + Desktop</text>
+  <text x="132" y="212" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">~9.1 GiB free</text>
+
+  <!-- 25.5 GiB GTT+VRAM line -->
+  <line x1="44" y1="202" x2="220" y2="202" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="228" y="206" fill="#fda4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">25.50 GiB GTT+VRAM limit</text>
+
+  <!-- 64K Q8_0 KV + Ckpt + Scratch: ~0.53 GiB -> 22 px min visual height -->
+  <rect x="52" y="246" width="160" height="22" rx="3" fill="#06b6d4"/>
+  <text x="228" y="261" fill="#cffafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">64K Q8_0 KV + Ckpt (~0.53 GiB)</text>
+
+  <!-- MTP blk.40: 0.85 GiB -> 22 px -->
+  <rect x="52" y="271" width="160" height="22" rx="3" fill="#10b981"/>
+  <text x="228" y="286" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">blk.40 MTP Q8_0 (0.85 GiB)</text>
+
+  <!-- Dense + lm_head: 2.63 GiB -> 32 px -->
+  <rect x="52" y="296" width="160" height="32" rx="3" fill="#8b5cf6"/>
+  <text x="228" y="316" fill="#ede9fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dense + lm_head Q8_0 (2.63 GiB)</text>
+
+  <!-- Routed MoE Experts: 17.34 GiB -> 124 px -->
+  <rect x="52" y="331" width="160" height="120" rx="6" fill="#2563eb"/>
+  <text x="132" y="385" text-anchor="middle" fill="#eff6ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Routed MoE</text>
+  <text x="132" y="405" text-anchor="middle" fill="#dbeafe" font-family="ui-monospace, monospace" font-size="12">17.34 GiB</text>
+  <text x="228" y="378" fill="#bfdbfe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">32.21B expert params</text>
+  <text x="228" y="396" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Q4NX 4.625 bpw (10 slabs)</text>
+  <text x="228" y="414" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">4-bit physical RAM floor</text>
+
+  <!-- Right Column: Off-RAM O_DIRECT -->
+  <rect x="488" y="88" width="440" height="380" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="504" y="116" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Off-RAM via io_uring O_DIRECT (21.22 GiB Saved)</text>
+  <text x="504" y="135" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">0.00 MiB Linux page-cache growth | Unencrypted NVMe</text>
+
+  <!-- embed_bf16.kq4: 0.95 GiB -->
+  <rect x="508" y="152" width="160" height="44" rx="6" fill="#d97706"/>
+  <text x="588" y="172" text-anchor="middle" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">embed_bf16.kq4</text>
+  <text x="588" y="188" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11">0.95 GiB</text>
+  <text x="684" y="170" fill="#fde68a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Token Embeddings</text>
+  <text x="684" y="188" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">1 x 4 KB page/token, 0 MiB RSS</text>
+
+  <!-- Engram Q8_0: 20.27 GiB -->
+  <rect x="508" y="206" width="160" height="245" rx="6" fill="#b45309"/>
+  <text x="588" y="314" text-anchor="middle" fill="#fef3c7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Engram Q8_0</text>
+  <text x="588" y="336" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="13">20.27 GiB</text>
+  <text x="588" y="356" text-anchor="middle" fill="#fde68a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">160M x 128 rows</text>
+
+  <text x="684" y="242" fill="#fde68a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Why mmap fails on 32 GB</text>
+  <text x="684" y="264" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Stock engines bloat OS Cached</text>
+  <text x="684" y="280" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">by 20 to 24 GiB and push the</text>
+  <text x="684" y="296" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">desktop into multi-GiB swap.</text>
+
+  <text x="684" y="336" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Direct NVMe Pipeline</text>
+  <text x="684" y="358" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Offset: 192 + row_id * 136</text>
+  <text x="684" y="376" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Avg lookup: 227.9 us (p50 213 us)</text>
+  <text x="684" y="394" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Hot-LRU (64 MiB): 0.79 us hit</text>
+  <text x="684" y="412" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">GPU wait at blk.1: 0.01 to 0.094 ms</text>
+</svg>

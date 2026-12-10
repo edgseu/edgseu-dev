@@ -81,3 +81,18 @@
     - Threat intelligence
     - KQL
   order: 6
+
+- id: krackan-qwen4
+  title: Krackan Qwen4 Hybrid Engine
+  summary: Bare-metal AMD XDNA 2 NPU prefill, Radeon 860M Vulkan 1.4 decode, and io_uring O_DIRECT inference engine for Qwen4-35B-A3B on 32 GB APUs.
+  url: https://github.com/edgseu/krackan-qwen4
+  state: Published
+  lifecycle: Active
+  tags:
+    - C++
+    - Vulkan
+    - AMD XDNA
+    - io_uring
+    - Linux
+  order: 7
+  pinned: true

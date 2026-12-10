@@ -1,0 +1,10 @@
+title: "Running Qwen4-35B-A3B at 64K Context on a 32 GB AMD Krackan Point APU"
+summary: "Building a bare-metal hybrid XDNA 2 NPU, RDNA 3.5 Vulkan 1.4, Zen 5 AVX512-BF16, and io_uring O_DIRECT inference engine for Qwen4-35B-A3B with zero swap on a 32 GB Linux laptop."
+state: Published
+publishedAt: "2026-12-10"
+pinned: true
+tags:
+  - Local AI
+  - AMD XDNA
+  - Vulkan
+  - Systems Engineering
