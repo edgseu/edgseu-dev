@@ -44,7 +44,7 @@ Across 16,000 random lookups on `/storage`, `test_engram_uring` measured an aver
 
 I applied the same zero-cache rule to two other memory hogs:
 
-- **Token embeddings (`embed_bf16.kq4`, 947 MiB):** Streamed on demand via `O_DIRECT` (one 4 KB page per token, 0 MiB RSS).
+- **Token embeddings (`embed_bf16.kq4`, 970 MiB):** Streamed on demand via `O_DIRECT` (one 4 KB page per token, 0 MiB RSS).
 - **Weight slab loading:** Read with `pread` followed immediately by `POSIX_FADV_DONTNEED`, loading 20.82 GiB of model weights in 8 to 9 seconds with zero OS page-cache retention.
 
 ## One weight layout for two accelerators, and bypassing a broken runtime
@@ -53,7 +53,7 @@ Keeping two copies of a 21 GiB model in 32 GB RAM is impossible. Both the XDNA 2
 
 ### Offline slab compilation
 
-`tools/compile_krackan.cpp` packs AMD's native `model.q4nx` (`Q4_K` experts at 4.625 bpw, `Q8_0` dense projections and `lm_head`, 4736-byte physical tiles) together with cherry-picked `Q8_0` `blk.40` MTP weights (852 MiB) into 15 `.kq4` and `.kbin` slabs in 68.35 seconds:
+`tools/compile_krackan.cpp` packs AMD's native `model.q4nx` (`Q4_K` experts at 4.625 bpw, `Q8_0` dense projections and `lm_head`, 4736-byte physical tiles) together with cherry-picked `Q8_0` `blk.40` MTP weights (873 MiB) into 15 `.kq4` and `.kbin` slabs in 68.35 seconds:
 
 - 10 routed expert slabs (`experts_blk00.kq4` through `experts_blk09.kq4`) at 1.734 GiB each
 - `hot_dense_0.kq4` (1.056 GiB) and `hot_dense_1.kq4` (1.570 GiB)
@@ -93,7 +93,7 @@ Four targeted kernel optimizations drove decode from an initial prototype to pro
 - **In-place Row-SoA `blk.40` repack:** Reordering `Q8_0` MTP weights into Row-SoA layout improved effective bandwidth by roughly 2.6x.
 - **Two-stage `lm_head`:** Running a coarse `Q2_1` scan across the 248,320-token vocabulary followed by an exact `Q8_0` rerank on the top 512 candidates avoided reading the full `Q8_0` `lm_head` every step.
 
-On pure Vulkan decode, raw generation reached 26.42 to 26.83 tok/s (2.02x faster than non-shared GTT at 13.07 tok/s). Enabling inline `blk.40` MTP (`n_max = 1`) lifted greedy decode to 36.35 tok/s (73.0% acceptance) with BF16 KV and 37.69 tok/s (79.2% acceptance) after moving to `Q8_0` KV. Adding lossless stochastic speculative sampling (`src/sampler.cpp`, `temp = 0.6`, `top_p = 0.95`, `top_k = 40`) delivered 32.37 tok/s at 62.5% acceptance, and decode held 29.34 tok/s even at the 64K context boundary.
+On pure Vulkan decode, raw generation reached 26.42 to 26.83 tok/s (2.02x faster than the uncached host-visible fallback path at 13.07 tok/s). Enabling inline `blk.40` MTP (`n_max = 1`) lifted greedy decode to 36.35 tok/s (73.0% acceptance) with BF16 KV and 37.69 tok/s (79.2% acceptance) after moving to `Q8_0` KV. Adding lossless stochastic speculative sampling (`src/sampler.cpp`, `temp = 0.6`, `top_p = 0.95`, `top_k = 40`) delivered 32.37 tok/s at 62.5% acceptance, and decode held 29.34 tok/s even at the 64K context boundary.
 
 ## Direct amdxdna NPU prefill and the CPU glue surprise
 
