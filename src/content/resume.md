@@ -1,38 +1,40 @@
 ---
 title: "Resume"
-description: "Cloud and DevSecOps engineer resume: Azure and AWS infrastructure, Terraform, Kubernetes, GitOps, CI/CD security, and Microsoft Sentinel."
+description: "Cloud and Platform engineer resume: Azure and AWS infrastructure, Terraform, Kubernetes, GitOps, CI/CD security, and Microsoft Sentinel."
 ---
+
+<!-- original google docs link: https://docs.google.com/document/d/1ZrAldOszfPJDABMXIZNmIJjfPPc6Q0LtUNZALdv5lqI/export?format=pdf -->
 
 ## PROFESSIONAL SUMMARY
 
-Cloud & DevSecOps Engineer with 3+ years of experience securing and automating multi-cloud infrastructure across Azure and AWS using Terraform, Kubernetes, and GitOps. Focused on CI/CD security, IAM governance, observability, and incident investigation.
+Cloud & Platform Engineer (Microsoft Certified AZ-104, CompTIA Security+) with 3+ years of hands-on experience operating, automating, and securing multi-cloud infrastructure across AWS and Microsoft Azure. Experienced in Kubernetes (EKS, AKS), Helm, Terraform, Argo CD GitOps, CI/CD pipelines, Linux systems, and observability (Prometheus, Grafana, Azure Monitor) to improve developer workflows, deployment reliability, and L2 incident resolution.
 
 ## TECHNICAL SKILLS
 
-- **Cloud & IaC:** Azure, AWS, Terraform, Ansible, Docker, Buildah, Linux (Ubuntu/RHEL), Bash, Python
-- **Containers & GitOps:** Kubernetes (EKS/AKS), Helm, Argo CD
-- **DevSecOps & Supply Chain:** GitHub Actions, SBOM (Syft), Image Signing (Cosign), Trivy, Bandit, Checkov, Gitleaks
-- **Identity & Governance:** Microsoft Entra ID, Azure RBAC, PIM, Just-In-Time (JIT) Access, AWS IAM/IRSA, CIS Benchmarks, NIST CSF
-- **SIEM & Observability:** Microsoft Sentinel, Azure Monitor, Log Analytics, AWS CloudWatch, Prometheus, Grafana
+- **Containers, Orchestration & GitOps:** Kubernetes (EKS, AKS), Docker, Buildah, Helm, Argo CD, Kyverno
+- **Cloud Platforms & IaC:** AWS (EKS, RDS, VPC, CloudWatch, IAM), Microsoft Azure (VNets, NSGs, RBAC, Azure Monitor, Log Analytics, Storage), Terraform, Ansible
+- **CI/CD & Automation:** GitHub Actions, GitLab CI, Jenkins, Linux (Ubuntu, RHEL), Bash, Python
+- **Observability & Security:** Prometheus, Grafana, Azure Monitor, Log Analytics, Microsoft Sentinel (KQL), Trivy, Checkov, Gitleaks, Bandit, Syft, Cosign
+- **Identity & Governance:** Microsoft Entra ID, Azure RBAC, PIM, JIT Access, SSO, CIS Benchmarks, NIST CSF
 
 ## PROFESSIONAL EXPERIENCE
 
 ### L2 Cloud Infrastructure Associate Engineer
 
-**Drona Pay, Mumbai** · May 2024 – July 2026
+**Drona Pay, Mumbai** · May 2024 – Nov 2026
 
-- Investigated and resolved infrastructure, deployment, and security incidents across enterprise environments, improving service restoration and operational reliability.
-- Analyzed quarterly external audits across production AWS environments, tracked remediation of 20+ CIS-aligned findings, and documented exceptions where controls conflicted with operational requirements.
-- Supported SSO, privileged-access, and Just-in-Time access implementations across client and internal cloud environments, applying least-privilege and controlled-elevation principles.
-- Supported GitLab CI security gates using Checkov, Gitleaks, and Trivy to identify infrastructure misconfigurations, leaked secrets, and vulnerable packages before production release.
+- Supported CI/CD infrastructure validation using Checkov, Gitleaks, and Trivy to catch IaC misconfigurations, exposed secrets, and vulnerable packages prior to production deployments.
+- Investigated, troubleshot, and resolved L2 infrastructure, deployment, and security incidents across enterprise cloud environments, improving service restoration speed and operational reliability.
+- Supported Single Sign-On (SSO), privileged-access (PIM), and Just-In-Time (JIT) access implementations across client and internal cloud platforms enforcing least-privilege principles.
+- Analyzed quarterly external audits across production cloud environments, tracked remediation of 20+ CIS-aligned findings, and documented operational control exceptions.
 
 ### Azure Cloud Administrator Intern
 
 **AICTE, New Delhi** · May 2022 – Feb 2024
 
-- Monitored enterprise cloud workloads across Azure tenants using Azure Monitor and Log Analytics Workspace, improving incident turnaround time by 25%.
-- Administered Azure VNets, NSGs, and IAM RBAC policies for 1,000+ internal users adhering to least-privilege principles.
-- Audited idle cloud resources and unattached storage volumes, optimizing monthly infrastructure overhead by 18%.
+- Administered Azure Virtual Networks (VNets), Network Security Groups (NSGs), and Azure IAM RBAC policies for 1,000+ internal users adhering to least-privilege principles.
+- Monitored and supported enterprise cloud workloads across Microsoft Azure tenants using Azure Monitor and Log Analytics Workspace to improve incident turnaround efficiency.
+- Audited idle Azure cloud resources and unattached storage volumes to optimize monthly cloud infrastructure overhead.
 
 ## KEY PROJECTS
 
@@ -40,22 +42,21 @@ Cloud & DevSecOps Engineer with 3+ years of experience securing and automating m
 
 [github.com/edgseu/devsecops-pipeline-project](https://github.com/edgseu/devsecops-pipeline-project)
 
-AWS, EKS, Terraform, GitHub Actions, Kyverno, Argo CD
+Terraform, Kubernetes (EKS), GitHub Actions, Kyverno, Argo CD, Syft, Cosign
 
-- Built a Terraform-managed AWS EKS infrastructure with private nodes, encrypted RDS databases, and secured VPC networking.
-- Engineered an automated SLSA-aligned GitHub Actions CI pipeline integrated with modern security scanners including Gitleaks, Bandit, pip-audit, and Trivy.
-- Secured the software supply chain by utilizing Syft for SBOM generation, Cosign for keyless image signing, and Argo CD for GitOps deployments using immutable image digests.
-- Enforced strict runtime defense-in-depth policies using Kyverno to mandate signed images, non-root user execution, and restricted image registries.
+- Built Terraform-managed cloud infrastructure featuring private subnets/nodes, encrypted relational databases, and segmented VPC networking.
+- Engineered automated CI/CD pipelines integrated with Gitleaks, Bandit, pip-audit, and Trivy, alongside Syft SBOM generation, Cosign image signing, and Argo CD GitOps deployments.
+- Enforced runtime cluster policies with Kyverno to mandate signed container images, non-root execution, and approved registries.
 
 ### Cloud Sentinel & Honeypot Lab
 
 [github.com/edgseu/cowrie-sentinel-lab](https://github.com/edgseu/cowrie-sentinel-lab)
 
-Azure, Microsoft Sentinel, KQL, Cowrie
+Azure, Terraform, NSGs, Azure Monitor Agent, Log Analytics, Microsoft Sentinel, KQL
 
-- Provisioned an automated Cowrie SSH/Telnet honeypot utilizing Terraform, isolated in a private subnet with strict NSG egress rules.
-- Developed an end-to-end security telemetry pipeline streaming Cowrie CEF event logs through rsyslog and Azure Monitor Agent into a Log Analytics workspace.
-- Authored custom KQL scheduled detection rules in Microsoft Sentinel mapped to MITRE ATT&CK to flag brute-force attacks.
+- Provisioned automated Azure cloud infrastructure using Terraform, isolating workloads within a private subnet protected by strict NSG egress rules.
+- Configured an end-to-end telemetry pipeline streaming CEF event logs via rsyslog and the Azure Monitor Agent into a Log Analytics Workspace.
+- Authored custom KQL scheduled detection rules in Microsoft Sentinel mapped to MITRE ATT&CK to identify and alert on brute-force activity.
 
 ## EDUCATION
 
@@ -67,6 +68,5 @@ Azure, Microsoft Sentinel, KQL, Cowrie
 
 - CompTIA Security+ (SY0-701)
 - Azure Administrator Associate (AZ-104)
-- Azure Security Engineer Associate (AZ-500, In Progress)
 - Google Cybersecurity Professional Certificate
 - Cisco Splunk for AIOps (CAIOP)
