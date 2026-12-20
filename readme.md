@@ -31,7 +31,7 @@ The repository doubles as an implementation sample. It shows:
 | Framework | [Astro](https://astro.build/) 7, static output |
 | Language | TypeScript 6 |
 | Styling | Tailwind CSS 4 through Vite, plus the site stylesheet |
-| Fonts | Self-hosted Adwaita Sans and JetBrains Mono (Fontsource) |
+| Fonts | Self-hosted Google Sans Flex and JetBrains Mono (Fontsource) |
 | Content | Markdown with GitHub Flavored Markdown |
 | Validation | Zod and shared in-process content validators |
 | Code quality | ESLint with `eslint-plugin-astro` and `typescript-eslint` |

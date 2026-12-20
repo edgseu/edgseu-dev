@@ -11,6 +11,8 @@ test('Homepage keeps identity and destinations useful without JavaScript', async
   await page.goto('/');
   await expect(page.getByRole('heading', { name: profile.name })).toBeVisible();
   await expect(page.locator('.profile-card .role')).toHaveText(profile.role);
+  await expect(page.locator('.profile-card img')).toHaveCount(0);
+  await expect(page.locator('.terminal-bar svg.edgseu-logo.terminal-logo')).toBeVisible();
   await expect(page.getByRole('link', { name: /GitHub/ }).first()).toHaveAttribute('href', profile.github);
   await expect(page.getByRole('link', { name: /LinkedIn/ }).first()).toHaveAttribute('href', profile.linkedin);
   await expect(page.locator('#terminal-output p').first()).toContainText('whoami');

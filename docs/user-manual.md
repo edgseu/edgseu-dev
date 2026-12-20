@@ -679,7 +679,7 @@ The artifact gate currently hard-codes `https://edgseu.dev/` as the required can
 
 ### Fonts
 
-The site self-hosts its two families through Fontsource packages imported in `src/layouts/BaseLayout.astro`: Adwaita Sans for sans-serif text and JetBrains Mono for monospace accents. No visitor depends on locally installed fonts, which keeps desktop and mobile rendering identical. Font stacks live in `src/styles/global.css` and the social card in `public/images/social-card.svg` mirrors the mono stack. When changing fonts, update both, then re-check heading letter-spacing and the outline scroll behavior, which is sensitive to text metrics.
+The site self-hosts its two families through Fontsource packages imported in `src/layouts/BaseLayout.astro`: Google Sans Flex for sans-serif text and JetBrains Mono for monospace accents. No visitor depends on locally installed fonts, which keeps desktop and mobile rendering identical. Font stacks live in `src/styles/global.css` and the social card in `public/images/social-card.svg` mirrors the mono stack. When changing fonts, update both, then re-check heading letter-spacing and the outline scroll behavior, which is sensitive to text metrics.
 
 ### Public files
 
@@ -776,7 +776,7 @@ For each generated HTML route, `scripts/check-artifact.ts` enforces:
 | Initial first-party resources | 20 |
 | Individual image, including every responsive `srcset` variant | 200 KiB uncompressed file size |
 
-The font budget covers the self-hosted Adwaita Sans and JetBrains Mono subsets; browsers fetch only the subsets a page actually uses. Do not “fix” a budget failure by raising the threshold without understanding the regression. Optimize or remove the new payload first.
+The font budget covers the self-hosted Google Sans Flex and JetBrains Mono subsets; browsers fetch only the subsets a page actually uses. Do not “fix” a budget failure by raising the threshold without understanding the regression. Optimize or remove the new payload first.
 
 ### Lighthouse review
 

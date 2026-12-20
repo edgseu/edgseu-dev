@@ -4,22 +4,12 @@ import { profile } from '../data/profile';
 ---
 
 <aside class="profile-card" aria-labelledby="profile-name">
-  <div class="profile-avatar-wrap">
-    <img
-      class="profile-avatar"
-      src={profile.avatar}
-      alt={profile.name}
-      width="72"
-      height="72"
-      decoding="async"
-    />
-    {profile.available && (
-      <span class="status-available">
-        <span class="status-ping" aria-hidden="true"></span>
-        <span>Available</span>
-      </span>
-    )}
-  </div>
+  {profile.available && (
+    <span class="status-available">
+      <span class="status-ping" aria-hidden="true"></span>
+      <span>Available</span>
+    </span>
+  )}
   <div class="profile-identity">
     <h1 id="profile-name">{profile.name}</h1>
     <p class="role">{profile.role}</p>

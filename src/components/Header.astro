@@ -1,4 +1,5 @@
 ---
+import BrandLogo from './BrandLogo.astro';
 import Icon from './Icon.astro';
 import { profile } from '../data/profile';
 interface Props {
@@ -27,7 +28,10 @@ const links = [
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark font-mono" href="/" aria-label={profile.username}>{profile.username}</a>
+    <a class="wordmark font-mono" href="/" aria-label={profile.username}>
+      <BrandLogo size={32} decorative />
+      <span>{profile.username}</span>
+    </a>
     <nav class="desktop-nav" aria-label="Primary">
       {links.map((link) => (
         <a href={link.href} data-section={link.section} aria-current={link.active ? link.current : undefined}>{link.label}</a>

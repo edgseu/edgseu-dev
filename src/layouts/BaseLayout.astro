@@ -1,14 +1,8 @@
 ---
 import Header from '../components/Header.astro';
-import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { profile } from '../data/profile';
-import '@fontsource/adwaita-sans/400.css';
-import '@fontsource/adwaita-sans/400-italic.css';
-import '@fontsource/adwaita-sans/500.css';
-import '@fontsource/adwaita-sans/600.css';
-import '@fontsource/adwaita-sans/700.css';
-import '@fontsource/adwaita-sans/800.css';
+import '@fontsource-variable/google-sans-flex/rond.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 
@@ -49,7 +43,8 @@ const fullTitle = title === profile.username ? title : `${title} · ${profile.us
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1F1F1F" />
     <title>{fullTitle}</title>
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     {tags && tags.length > 0 && <meta name="keywords" content={tags.join(', ')} />}
@@ -96,11 +91,6 @@ const fullTitle = title === profile.username ? title : `${title} · ${profile.us
     </main>
     <footer class="site-footer">
       <p>© {new Date().getUTCFullYear()} {profile.username}. Built as a static, accessible Site.</p>
-      <nav aria-label="Footer">
-        <a href={profile.github}><Icon name="github" size={14} /> GitHub</a>
-        <a href={profile.linkedin}><Icon name="linkedin" size={14} /> LinkedIn</a>
-        <a href={`mailto:${profile.email}`}><Icon name="envelope" size={14} /> Email</a>
-      </nav>
     </footer>
   </body>
 </html>

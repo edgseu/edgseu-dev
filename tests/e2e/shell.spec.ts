@@ -8,7 +8,10 @@ for (const route of routes) {
     await page.goto(route);
     await expect(page.locator('a').first()).toHaveText('Skip to content');
     await expect(page.getByRole('link', { name: profile.username, exact: true })).toBeVisible();
+    await expect(page.locator('header .wordmark svg.edgseu-logo')).toBeVisible();
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
     await expect(page.getByRole('main')).toBeVisible();
+    await expect(page.locator('.site-footer a')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       new URL(route, site.canonicalUrl).href,
@@ -19,10 +22,20 @@ for (const route of routes) {
 test('first visit is dark and an explicit theme choice persists', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const darkLogo = await page.locator('header .wordmark svg.edgseu-logo').evaluate((el) => ({
+    color: getComputedStyle(el).color,
+    dot: getComputedStyle(document.documentElement).getPropertyValue('--logo-dot').trim().toUpperCase(),
+  }));
+  expect(darkLogo).toEqual({ color: 'rgb(255, 255, 255)', dot: '#38BDF8' });
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.getByRole('button', { name: 'Use dark theme' })).toBeVisible();
+  const lightLogo = await page.locator('header .wordmark svg.edgseu-logo').evaluate((el) => ({
+    color: getComputedStyle(el).color,
+    dot: getComputedStyle(document.documentElement).getPropertyValue('--logo-dot').trim().toUpperCase(),
+  }));
+  expect(lightLogo).toEqual({ color: 'rgb(11, 12, 15)', dot: '#0284C7' });
 });
 
 test('mobile header theme toggle and menu button are inline with matching height', async ({ page }) => {

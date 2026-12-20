@@ -1,4 +1,5 @@
 ---
+import BrandLogo from './BrandLogo.astro';
 import Icon from './Icon.astro';
 import { loadProjectCatalog } from '../lib/projects';
 import { publishedArticles } from '../lib/articles';
@@ -26,6 +27,7 @@ const initialWhoami = session.getInitialWhoami();
   data-build-time={buildTime}
 >
   <div class="terminal-bar">
+    <BrandLogo size={16} decorative class="terminal-logo" />
     <h2 id="terminal-title">cloud-shell ~</h2>
     <div class="terminal-status" aria-hidden="true">
       <span class="status-ping"></span>

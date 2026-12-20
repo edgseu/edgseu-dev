@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    :root {
+      --logo-ink: #0B0C0F;
+      --logo-dot: #0284C7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --logo-ink: #FFFFFF;
+        --logo-dot: #38BDF8;
+      }
+    }
+    .edgseu-logo-ink {
+      fill: var(--logo-ink);
+    }
+    .edgseu-logo-dot {
+      fill: var(--logo-dot);
+    }
+  </style>
+  <path
+    class="edgseu-logo-ink"
+    d="M 46 42 H 16 A 14 14 0 0 1 2 28 V 16 A 14 14 0 0 1 16 2 H 48 A 14 14 0 0 1 62 16 V 26 H 18 V 18 H 54 V 16 A 6 6 0 0 0 48 10 H 16 A 6 6 0 0 0 10 16 V 28 A 6 6 0 0 0 16 34 H 46 Z M 54 34 H 62 V 48 A 14 14 0 0 1 48 62 H 21.12 A 14 14 0 0 0 22.96 54 H 48 A 6 6 0 0 0 54 48 Z"
+  />
+  <circle class="edgseu-logo-dot" cx="9" cy="55" r="7" />
+</svg>
