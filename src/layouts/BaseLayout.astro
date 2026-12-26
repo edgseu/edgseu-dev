@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import Header from '../components/Header.astro';
 import { site } from '../data/site';
 import { profile } from '../data/profile';
@@ -34,6 +35,19 @@ const {
 const canonical = new URL(canonicalPath, site.canonicalUrl).href;
 const imageUrl = new URL(image, site.canonicalUrl).href;
 const fullTitle = title === profile.username ? title : `${title} · ${profile.username}`;
+const themeInitScript = `(() => {
+  try {
+    const saved = localStorage.getItem('edgseu-theme');
+    const theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f9fafb' : '#050709');
+  } catch {
+    document.documentElement.dataset.theme = 'dark';
+  }
+})();`;
+const themeInitHash = `sha256-${createHash('sha256').update(themeInitScript).digest('base64')}` as const;
+Astro.csp?.insertScriptHash(themeInitHash);
 ---
 
 <!doctype html>
@@ -41,7 +55,7 @@ const fullTitle = title === profile.username ? title : `${title} · ${profile.us
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1F1F1F" />
+    <meta name="theme-color" content="#050709" />
     <title>{fullTitle}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/png" href="/favicon.png" />
@@ -71,26 +85,17 @@ const fullTitle = title === profile.username ? title : `${title} · ${profile.us
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem('edgseu-theme');
-          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
-        } catch {
-          document.documentElement.dataset.theme = 'dark';
-        }
-      })();
-    </script>
+    <script is:inline set:html={themeInitScript} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <body class="print:bg-white">
+    <a class="skip-link fixed z-[100] top-2 left-2 px-4 py-[0.65rem] bg-text text-canvas rounded-[0.35rem] -translate-y-[150%] focus:translate-y-0" href="#main-content">Skip to content</a>
     <Header pathname={Astro.url.pathname} />
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" tabindex="-1" class="container-shell min-h-[70vh] print:w-full print:max-w-none print:m-0 print:p-0">
       <slot />
     </main>
-    <footer class="site-footer">
-      <p>© {new Date().getUTCFullYear()} {profile.username}. Built as a static, accessible Site.</p>
+    <footer class="site-footer container-shell flex flex-col items-start md:flex-row md:justify-between md:items-center gap-4 mt-16 py-8 border-t border-border text-muted text-[0.85rem] print:hidden">
+      <p class="m-0">© {new Date().getUTCFullYear()} {profile.username}</p>
     </footer>
   </body>
 </html>

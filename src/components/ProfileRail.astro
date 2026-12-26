@@ -3,44 +3,91 @@ import Icon from './Icon.astro';
 import { profile } from '../data/profile';
 ---
 
-<aside class="profile-card" aria-labelledby="profile-name">
+<aside class="profile-card lg:sticky lg:top-[5.25rem] flex flex-col gap-[1.15rem] p-6 border border-border rounded-squarcle bg-surface shadow-panel-sm" aria-labelledby="profile-name">
   {profile.available && (
-    <span class="status-available">
-      <span class="status-ping" aria-hidden="true"></span>
+    <span class="self-start inline-flex items-center gap-[0.4rem] px-[0.65rem] py-1 border border-border rounded-pill bg-subtle text-success text-xs font-medium leading-none">
+      <span class="relative size-[0.45rem] rounded-full bg-success shadow-[0_0_0_2px_var(--success-subtle)]" aria-hidden="true"></span>
       <span>Available</span>
     </span>
   )}
-  <div class="profile-identity">
-    <h1 id="profile-name">{profile.name}</h1>
-    <p class="role">{profile.role}</p>
+  <div class="flex flex-col gap-1">
+    <h1 id="profile-name" class="heading-display m-0 text-2xl font-bold tracking-[-0.01em] leading-[1.15] text-text">{profile.name}</h1>
+    <p class="role m-0 text-muted text-[0.88rem] leading-[1.35]">{profile.role}</p>
   </div>
-  <p class="location">
+  <p class="inline-flex items-center gap-[0.45rem] m-0 text-muted text-[0.85rem]">
     <Icon name="location-dot" size={14} />
     <span>{profile.location}</span>
   </p>
-  <ul class="focus-list" aria-label="Focus areas">
-    {profile.focusAreas.map((area) => <li>{area}</li>)}
+  <ul class="flex flex-wrap gap-[0.4rem] m-0 p-0 list-none" aria-label="Focus areas">
+    {profile.focusAreas.map((area) => (
+      <li class="mono-reset inline-flex items-center px-[0.55rem] py-[0.2rem] border border-border rounded-[0.35rem] bg-subtle text-text-secondary text-xs leading-[1.3]">{area}</li>
+    ))}
   </ul>
-  <nav class="profile-links" aria-label="Profile links">
+  <nav class="profile-links flex flex-col gap-[0.45rem]" aria-label="Profile links">
     {profile.resumeUrl && (
-      <a href="/resume/">
+      <a class="inline-flex items-center gap-2 px-[0.65rem] py-[0.45rem] border border-border rounded-[0.45rem] bg-transparent text-text-secondary text-[0.82rem] no-underline break-all transition-colors duration-150 hover:border-border-strong hover:text-text hover:bg-subtle" href="/resume/">
         <Icon name="file-lines" size={14} />
         <span>Resume</span>
       </a>
     )}
-    <a href={`mailto:${profile.email}`}>
-      <Icon name="envelope" size={14} />
-      <span>{profile.email}</span>
-    </a>
-    <a href={profile.github}>
+    <div class="flex items-center border border-border rounded-[0.45rem] bg-transparent transition-colors duration-150 hover:border-border-strong hover:bg-subtle">
+      <a
+        class="inline-flex items-center gap-2 min-w-0 flex-1 pl-[0.65rem] pr-1 py-[0.45rem] text-text-secondary text-[0.82rem] no-underline transition-colors duration-150 hover:text-text"
+        href={`mailto:${profile.email}`}
+        title={profile.email}
+      >
+        <Icon name="envelope" size={14} class="shrink-0" />
+        <span class="truncate">{profile.email}</span>
+      </a>
+      <button
+        type="button"
+        class="copy-email shrink-0 inline-flex items-center justify-center pl-1.5 pr-[0.65rem] py-[0.45rem] border-0 bg-transparent text-text-secondary opacity-60 cursor-pointer transition duration-150 hover:text-accent hover:opacity-100"
+        data-email={profile.email}
+        aria-label={`Copy email address ${profile.email}`}
+        title="Copy email address"
+      >
+        <Icon name="copy" size={12} class="copy-email-icon" />
+        <Icon name="check" size={12} class="copy-email-check hidden text-success" />
+      </button>
+    </div>
+    <a class="inline-flex items-center gap-2 px-[0.65rem] py-[0.45rem] border border-border rounded-[0.45rem] bg-transparent text-text-secondary text-[0.82rem] no-underline break-all transition-colors duration-150 hover:border-border-strong hover:text-text hover:bg-subtle" href={profile.github}>
       <Icon name="github" size={14} />
       <span>GitHub</span>
-      <Icon name="arrow-up-right-from-square" size={12} class="external-icon" />
+      <Icon name="arrow-up-right-from-square" size={12} class="ml-auto opacity-60" />
     </a>
-    <a href={profile.linkedin}>
+    <a class="inline-flex items-center gap-2 px-[0.65rem] py-[0.45rem] border border-border rounded-[0.45rem] bg-transparent text-text-secondary text-[0.82rem] no-underline break-all transition-colors duration-150 hover:border-border-strong hover:text-text hover:bg-subtle" href={profile.linkedin}>
       <Icon name="linkedin" size={14} />
       <span>LinkedIn</span>
-      <Icon name="arrow-up-right-from-square" size={12} class="external-icon" />
+      <Icon name="arrow-up-right-from-square" size={12} class="ml-auto opacity-60" />
     </a>
   </nav>
 </aside>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-email').forEach((button) => {
+    const email = button.dataset.email;
+    const copyIcon = button.querySelector<SVGElement>('.copy-email-icon');
+    const checkIcon = button.querySelector<SVGElement>('.copy-email-check');
+    if (!email || !copyIcon || !checkIcon) return;
+
+    const defaultLabel = button.getAttribute('aria-label') ?? `Copy email address ${email}`;
+    let timer = 0;
+
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(email);
+      copyIcon.classList.add('hidden');
+      checkIcon.classList.remove('hidden');
+      button.classList.add('opacity-100');
+      button.setAttribute('aria-label', 'Copied email address');
+      button.title = 'Copied email address';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyIcon.classList.remove('hidden');
+        checkIcon.classList.add('hidden');
+        button.classList.remove('opacity-100');
+        button.setAttribute('aria-label', defaultLabel);
+        button.title = 'Copy email address';
+      }, 2000);
+    });
+  });
+</script>

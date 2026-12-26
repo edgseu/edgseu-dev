@@ -10,23 +10,23 @@ const series = collectSeries(articles);
 
 <BaseLayout
   title="Articles"
-  description="Portable technical writing about Cloud engineering, DevSecOps, GitOps, and security automation."
+  description="Technical writing on cloud security, platform engineering, honeypot telemetry, Linux virtualization, and bare-metal systems."
 >
-  <header class="page-header article-page-header">
-    <h1>Articles</h1>
-    <p>Long-form notes built from portable Markdown and published in descending original publication order.</p>
+  <header class="max-w-[52rem] pt-6 md:pt-[3.75rem] pb-10">
+    <h1 class="heading-display m-0 mb-[0.65rem] text-[clamp(2.1rem,4.5vw,2.85rem)] font-bold tracking-[-0.02em] leading-[1.08] text-text">Articles</h1>
+    <p class="max-w-[46rem] m-0 text-muted text-[1.05rem] leading-[1.65] text-pretty">Deep dives on cloud security, honeypot telemetry, Linux virtualization, and bare-metal systems.</p>
   </header>
-  <div class={series.length > 0 ? 'articles-grid has-rail' : 'articles-grid'} data-series-root>
-    {series.length > 0 && <SeriesRail series={series} />}
+  <div class={`grid grid-cols-1 gap-10 items-start pb-16 ${series.length > 0 ? 'lg:grid-cols-[15rem_minmax(0,1fr)]' : ''}`} data-series-root>
+    {series.length > 0 && <SeriesRail series={series} class="lg:sticky lg:top-[5.5rem] lg:max-h-[calc(100vh-6.5rem)] lg:overflow-auto mb-2 lg:mb-0" />}
     <section aria-label="Published articles">
       {articles.length > 0 ? (
-        <div class="cards article-index-list" data-article-list>
+        <div class="grid gap-4 max-w-[62rem]" data-article-list>
           {articles.map((article) => <ArticleCard article={article} headingLevel={2} />)}
         </div>
       ) : (
-        <p class="empty-state">No articles are published yet. Approved writing will appear here.</p>
+        <p class="p-8 border border-dashed border-border rounded-panel text-muted">No articles are published yet. Approved writing will appear here.</p>
       )}
-      <p class="empty-state" data-series-empty hidden>No articles match this series yet.</p>
+      <p class="p-8 border border-dashed border-border rounded-panel text-muted" data-series-empty hidden>No articles match this series yet.</p>
     </section>
   </div>
 </BaseLayout>

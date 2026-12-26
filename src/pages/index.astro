@@ -19,7 +19,7 @@ const jsonLd = {
     '@type': 'Person',
     name: profile.name,
     jobTitle: profile.role,
-    image: new URL(profile.avatar, site.canonicalUrl).href,
+    image: new URL('/favicon.png', site.canonicalUrl).href,
     sameAs: [profile.github, profile.linkedin],
     address: { '@type': 'PostalAddress', addressCountry: profile.location },
   },
@@ -29,34 +29,34 @@ const jsonLd = {
 
 <BaseLayout
   title={profile.username}
-  description={`${profile.name}'s ${profile.role} profile, selected projects, and technical writing.`}
+  description={`${profile.name}'s ${profile.role} profile covering cloud security, platform engineering, Linux systems projects, and technical writing.`}
   jsonLd={jsonLd}
 >
-  <div class="home-grid">
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(15rem,18rem)_minmax(0,1fr)] gap-9 pt-6 md:pt-12 pb-16 items-start">
     <ProfileRail />
-    <div class="home-main">
+    <div class="min-w-0">
       <Terminal />
       <section class="profile-prose" aria-label="Profile introduction">
         <BioContent />
       </section>
 
-      <section class="project-section" aria-labelledby="selected-projects">
-        <div class="section-heading">
-          <div><h2 id="selected-projects">Selected projects</h2></div>
-          <a href="/projects/">View all projects</a>
+      <section aria-labelledby="selected-projects">
+        <div class="flex flex-col items-start md:flex-row md:items-end md:justify-between gap-4 mt-[3.25rem] mb-5">
+          <div><h2 id="selected-projects" class="heading-display m-0 text-2xl font-bold tracking-[-0.01em] leading-[1.15] text-text">Selected projects</h2></div>
+          <a href="/projects/" class="flex-none text-[0.88rem] font-medium">View all projects</a>
         </div>
-        <div class={`cards ${isHomepageProjectGrid2x2 ? 'cards-grid-2x2' : ''}`}>{homepageProjects.map((project) => <ProjectCard project={project} />)}</div>
+        <div class={`grid ${isHomepageProjectGrid2x2 ? 'grid-cols-1 sm:grid-cols-2 gap-5' : 'gap-4'}`}>{homepageProjects.map((project) => <ProjectCard project={project} />)}</div>
       </section>
 
-      <section class="article-section" aria-labelledby="latest-articles">
-        <div class="section-heading">
-          <div><h2 id="latest-articles">Latest articles</h2></div>
-          <a href="/articles/">View all articles</a>
+      <section aria-labelledby="latest-articles">
+        <div class="flex flex-col items-start md:flex-row md:items-end md:justify-between gap-4 mt-[3.25rem] mb-5">
+          <div><h2 id="latest-articles" class="heading-display m-0 text-2xl font-bold tracking-[-0.01em] leading-[1.15] text-text">Latest articles</h2></div>
+          <a href="/articles/" class="flex-none text-[0.88rem] font-medium">View all articles</a>
         </div>
         {publishedArticles.length > 0 ? (
-          <div class="cards">{publishedArticles.slice(0, 2).map((article) => <ArticleCard article={article} />)}</div>
+          <div class="grid gap-4">{publishedArticles.slice(0, 2).map((article) => <ArticleCard article={article} />)}</div>
         ) : (
-          <p class="empty-state">No articles are published yet. Approved writing will appear here.</p>
+          <p class="p-8 border border-dashed border-border rounded-panel text-muted">No articles are published yet. Approved writing will appear here.</p>
         )}
       </section>
     </div>

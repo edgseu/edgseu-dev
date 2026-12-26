@@ -3,6 +3,18 @@ import { site } from '../../src/data/site';
 import { publishedArticles } from '../helpers/test-articles';
 
 const targetArticle = publishedArticles[0];
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+function formatDate(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(isoDate);
+  if (!match) return isoDate;
+  const [, year, month, day] = match;
+  return dateFormatter.format(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))));
+}
 
 test('Published Article exposes canonical context and portable body', async ({ page }) => {
   if (!targetArticle) {
@@ -15,10 +27,14 @@ test('Published Article exposes canonical context and portable body', async ({ p
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new URL(articlePath, site.canonicalUrl).href);
   await expect(page.locator('.article-context')).toContainText(targetArticle.frontmatter.title);
   if (targetArticle.frontmatter.publishedAt) {
-    await expect(page.locator('.article-header time').first()).toHaveText(`Published ${targetArticle.frontmatter.publishedAt}`);
+    const firstTime = page.locator('.article-header time').first();
+    await expect(firstTime).toHaveAttribute('datetime', targetArticle.frontmatter.publishedAt);
+    await expect(firstTime).toHaveText(`Published ${formatDate(targetArticle.frontmatter.publishedAt)}`);
   }
   if (targetArticle.frontmatter.revisedAt) {
-    await expect(page.locator('.article-header time').last()).toHaveText(`Revised ${targetArticle.frontmatter.revisedAt}`);
+    const lastTime = page.locator('.article-header time').last();
+    await expect(lastTime).toHaveAttribute('datetime', targetArticle.frontmatter.revisedAt);
+    await expect(lastTime).toHaveText(`Revised ${formatDate(targetArticle.frontmatter.revisedAt)}`);
   }
   const preCount = await page.locator('pre').count();
   if (preCount > 0) {
@@ -101,7 +117,7 @@ test('mobile global and Article disclosures are mutually exclusive', async ({ pa
   await expect(outline).toBeFocused();
 });
 
-test('Article baseline and discussion fallback remain useful without JavaScript', async ({ browser }) => {
+test('Article baseline renders without JavaScript and hides unconfigured discussion', async ({ browser }) => {
   if (!targetArticle) {
     test.skip(true, 'No published articles to test');
     return;
@@ -110,7 +126,8 @@ test('Article baseline and discussion fallback remain useful without JavaScript'
   const page = await context.newPage();
   await page.goto(targetArticle.path);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(targetArticle.frontmatter.title);
-  await expect(page.getByText(/Article remains available if GitHub is blocked/)).toBeVisible();
+  await expect(page.locator('.prose')).toBeVisible();
+  await expect(page.locator('[data-comments]')).toHaveCount(0);
   await context.close();
 });
 

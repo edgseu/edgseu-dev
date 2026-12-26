@@ -40,7 +40,7 @@ ${categories ? `${categories}\n` : ''}    </item>`;
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(profile.username)}</title>
-    <description>${escapeXml(`${profile.name}'s Technical Writing & Cloud Security Engineering Blog`)}</description>
+    <description>${escapeXml(`${profile.name}'s technical writing on cloud security, platform engineering, and Linux systems.`)}</description>
     <link>${site.canonicalUrl}</link>
     <atom:link href="${new URL('/rss.xml', site.canonicalUrl).href}" rel="self" type="application/rss+xml" />
     <language>en-us</language>

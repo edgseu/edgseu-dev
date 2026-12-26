@@ -24,7 +24,7 @@
     - EKS
     - GitOps
     - Terraform
-    - Supply chain security
+    - Supply Chain Security
   order: 2
   pinned: true
 
@@ -78,7 +78,7 @@
   tags:
     - Azure
     - Microsoft Sentinel
-    - Threat intelligence
+    - Threat Intelligence
     - KQL
   order: 6
 

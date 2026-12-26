@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">edgseu</title>
-  <desc id="desc">Cloud and DevSecOps engineering</desc>
+  <desc id="desc">Cloud, Platform &amp; Linux Systems Engineering</desc>
   <defs>
     <clipPath id="win">
       <rect x="60" y="54" width="1080" height="522" rx="20"/>
@@ -24,6 +24,10 @@
     <rect x="60" y="54" width="1080" height="522" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
   </g>
 
+  <g transform="translate(96 68) scale(0.4375)">
+    <path d="M 46 42 H 16 A 14 14 0 0 1 2 28 V 16 A 14 14 0 0 1 16 2 H 48 A 14 14 0 0 1 62 16 V 26 H 18 V 18 H 54 V 16 A 6 6 0 0 0 48 10 H 16 A 6 6 0 0 0 10 16 V 28 A 6 6 0 0 0 16 34 H 46 Z M 54 34 H 62 V 48 A 14 14 0 0 1 48 62 H 21.12 A 14 14 0 0 0 22.96 54 H 48 A 6 6 0 0 0 54 48 Z" fill="#FFFFFF"/>
+    <circle cx="9" cy="55" r="7" fill="#38BDF8"/>
+  </g>
   <text x="600" y="90" text-anchor="middle" fill="#82868e" font-family="'JetBrains Mono Variable','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="500">cloud-shell ~</text>
   <circle cx="1008" cy="82" r="12" fill="#4bc680" fill-opacity="0.12"/>
   <circle cx="1008" cy="82" r="7" fill="#4bc680"/>
@@ -35,20 +39,22 @@
     <text x="96" y="262" fill="#82868e">-----------</text>
     <text x="96" y="306" fill="#82868e">user</text><text x="212" y="306" fill="#f0f2f5">Aman Bhushan Singh (edgseu)</text>
     <text x="96" y="348" fill="#82868e">host</text><text x="212" y="348" fill="#f0f2f5">cloud-node</text>
-    <text x="96" y="390" fill="#82868e">role</text><text x="212" y="390" fill="#f0f2f5">Cloud Security &amp; Operations Engineer</text>
+    <text x="96" y="390" fill="#82868e">role</text><text x="212" y="390" fill="#f0f2f5">Cloud &amp; Platform Engineer</text>
     <text x="96" y="432" fill="#82868e">loc</text><text x="212" y="432" fill="#f0f2f5">India</text>
-    <text x="96" y="474" fill="#82868e">skills</text><text x="212" y="474" fill="#f0f2f5">Kubernetes · Terraform · GitOps · AWS &amp; Azure</text>
+    <text x="96" y="474" fill="#82868e">skills</text><text x="212" y="474" fill="#f0f2f5">Kubernetes · Terraform · GitOps · Linux · AWS &amp; Azure</text>
   </g>
 
   <text x="96" y="560" fill="#82868e" font-family="'JetBrains Mono Variable','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="20">commands:</text>
   <g font-family="'JetBrains Mono Variable','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" font-size="17">
-    <rect x="240" y="540" width="106" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="293" y="559" text-anchor="middle" fill="#b3b8bf">projects</text>
-    <rect x="358" y="540" width="106" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="411" y="559" text-anchor="middle" fill="#b3b8bf">articles</text>
-    <rect x="476" y="540" width="85" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="518.5" y="559" text-anchor="middle" fill="#b3b8bf">skills</text>
-    <rect x="573" y="540" width="85" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
-    <text x="615.5" y="559" text-anchor="middle" fill="#b3b8bf">whoami</text>
+    <rect x="240" y="540" width="88" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="284" y="559" text-anchor="middle" fill="#b3b8bf">whoami</text>
+    <rect x="340" y="540" width="86" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="383" y="559" text-anchor="middle" fill="#b3b8bf">skills</text>
+    <rect x="438" y="540" width="98" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="487" y="559" text-anchor="middle" fill="#b3b8bf">contact</text>
+    <rect x="548" y="540" width="78" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="587" y="559" text-anchor="middle" fill="#b3b8bf">theme</text>
+    <rect x="638" y="540" width="78" height="28" rx="6" fill="#0c0e13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="677" y="559" text-anchor="middle" fill="#b3b8bf">clear</text>
   </g>
 </svg>

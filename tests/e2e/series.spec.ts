@@ -79,6 +79,7 @@ test('a series article leads its card tags with the series part pill', async ({ 
   const card = page.locator('.article-card', { has: page.locator(`a[href="${first?.path}"]`) });
   const pill = card.locator('.tag-series');
   await expect(pill).toBeVisible();
-  await expect(pill).toHaveText(`Series Part: ${first?.frontmatter.part}`);
+  const expectedTotal = seriesArticles.filter((article) => article.frontmatter.series === first?.frontmatter.series).length;
+  await expect(pill).toHaveText(`Part ${first?.frontmatter.part} of ${expectedTotal}`);
   await expect(pill.locator('xpath=preceding-sibling::*')).toHaveCount(0);
 });

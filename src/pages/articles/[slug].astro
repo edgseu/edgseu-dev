@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
 import { profile } from '../../data/profile';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { articleNeighbors, collectSeries, visibleArticles } from '../../lib/articles';
+import { articleNeighbors, collectSeries, formatArticleDate, visibleArticles } from '../../lib/articles';
 import type { Article } from '../../lib/articles';
 
 export function getStaticPaths() {
@@ -100,74 +100,76 @@ const jsonLd = [
   modifiedTime={frontmatter.revisedAt ?? frontmatter.publishedAt}
   tags={frontmatter.tags}
 >
-  <div class="article-context">
+  <div class="article-context mono-reset flex flex-wrap gap-3 py-5 border-b border-border text-muted text-[0.82rem]">
     <a href="/articles/">Articles</a><span aria-hidden="true">/</span><span>{frontmatter.title}</span>
   </div>
   <article>
-    <header class="article-header">
-      {isDraft && <p class="draft-banner">Draft preview — this Article is not included in production.</p>}
-      <h1>{frontmatter.title}</h1>
-      <p class="summary">{frontmatter.summary}</p>
-      <div class="metadata">
-        <span>By {profile.username}</span>
+    <header class="article-header max-w-[52rem] pt-[3.25rem] pb-9">
+      {isDraft && <p class="draft-banner mono-reset px-4 py-3 border border-warning-subtle rounded-panel bg-warning-subtle text-warning font-semibold text-[0.88rem]">Draft preview: this article is not included in production.</p>}
+      <h1 class="heading-display mt-[0.4rem] mb-4 text-[clamp(2.35rem,6vw,3.65rem)] font-bold tracking-[-0.02em] leading-[1.05] text-text">{frontmatter.title}</h1>
+      <p class="max-w-[48rem] text-muted text-[1.15rem] leading-[1.65] text-pretty">{frontmatter.summary}</p>
+      <div class="mono-reset flex flex-wrap items-center gap-3 text-muted text-[0.78rem]">
+        <span class="inline-flex items-center gap-[0.35rem]">By {profile.username}</span>
         {frontmatter.publishedAt && (
-          <time datetime={frontmatter.publishedAt}>
+          <time datetime={frontmatter.publishedAt} class="inline-flex items-center gap-[0.35rem]">
             <Icon name="calendar" size={14} />
-            <span>Published {frontmatter.publishedAt}</span>
+            <span>Published {formatArticleDate(frontmatter.publishedAt)}</span>
           </time>
         )}
         {frontmatter.revisedAt && (
-          <time datetime={frontmatter.revisedAt}>
+          <time datetime={frontmatter.revisedAt} class="inline-flex items-center gap-[0.35rem]">
             <Icon name="calendar" size={14} />
-            <span>Revised {frontmatter.revisedAt}</span>
+            <span>Revised {formatArticleDate(frontmatter.revisedAt)}</span>
           </time>
         )}
       </div>
     </header>
 
-    <div class="outline-disclosure">
-      <button type="button" aria-expanded="false" aria-controls="mobile-outline">On this page</button>
-      <ArticleOutline headings={headings} id="mobile-outline" />
+    <div class="outline-disclosure block lg:hidden sticky z-10 top-[4.4rem] mb-4">
+      <button type="button" aria-expanded="false" aria-controls="mobile-outline" class="w-full px-[0.8rem] py-[0.65rem] border border-border rounded-panel bg-surface text-left shadow-panel-sm">On this page</button>
+      <ArticleOutline headings={headings} id="mobile-outline" class="max-h-[min(55vh,24rem)] w-full mt-[0.35rem] overflow-auto" />
     </div>
 
-    <div class="article-grid">
-      <div class="article-aside">
-        <ArticleOutline headings={headings} />
+    <div class="article-grid block lg:grid lg:grid-cols-[15rem_minmax(0,48rem)] lg:gap-10 lg:items-start pb-16">
+      <div class="article-aside lg:sticky lg:top-[5.5rem] flex flex-col gap-4 self-start lg:max-h-[calc(100vh-6.5rem)] mb-4 lg:mb-0 print:hidden">
+        <ArticleOutline headings={headings} class="hidden lg:block w-full overflow-auto min-h-0" />
         {seriesSummary && (
           <ArticleSeriesCard name={seriesSummary.name} slug={seriesSummary.slug} count={seriesSummary.count} />
         )}
       </div>
-      <div class="prose" data-article-body>
+      <div class="prose min-w-0 max-w-none lg:max-w-[48rem]" data-article-body>
         <Content />
-        <section
-          class="comments"
-          aria-labelledby="comments-heading"
-          data-comments
-          data-configured={String(commentsConfigured)}
-          data-repo={giscusRepo}
-          data-repo-id={giscusRepoId}
-          data-category-id={giscusCategoryId}
-        >
-          <h2 id="comments-heading">Discussion</h2>
-          <p class="comments-fallback">
-            Comments load from GitHub only when requested. The Article remains available if GitHub is blocked.
-            <a href={discussionsUrl}>Open Article discussions on GitHub</a>.
-          </p>
-          {commentsConfigured && <button class="comments-load" type="button">Load comments</button>}
-          <div class="giscus-host" aria-live="polite"></div>
-        </section>
+        {commentsConfigured && (
+          <section
+            class="mt-10 pt-8 border-t border-border"
+            aria-labelledby="comments-heading"
+            data-comments
+            data-configured="true"
+            data-repo={giscusRepo}
+            data-repo-id={giscusRepoId}
+            data-category-id={giscusCategoryId}
+          >
+            <h2 id="comments-heading">Discussion</h2>
+            <p class="p-5 border border-border rounded-[0.65rem] bg-surface text-muted shadow-panel-sm">
+              Comments load on demand via GitHub Discussions.
+              <a href={discussionsUrl}>Open discussions on GitHub</a>.
+            </p>
+            <button class="comments-load px-[0.9rem] py-[0.55rem] border border-accent rounded-[0.4rem] bg-accent-subtle text-accent font-medium cursor-pointer transition-colors duration-150 hover:bg-accent hover:text-canvas" type="button">Load comments</button>
+            <div class="giscus-host" aria-live="polite"></div>
+          </section>
+        )}
         {(newer || older) && (
-          <nav class="article-sequence" aria-label="Article sequence">
+          <nav class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12 pt-8 border-t border-border print:hidden" aria-label="Article sequence">
             {newer && (
-              <a href={newer.path} class="sequence-card newer">
-                <span class="sequence-dir">← Newer</span>
-                <span class="sequence-title">{newer.frontmatter.title}</span>
+              <a href={newer.path} class="group flex flex-col gap-1 px-[1.15rem] py-[0.85rem] border border-border rounded-[0.65rem] bg-surface shadow-panel-sm no-underline transition duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-panel-md">
+                <span class="mono-reset text-[0.72rem] font-semibold uppercase tracking-[0.05em] text-muted transition-colors duration-150 group-hover:text-accent">← Newer</span>
+                <span class="text-[0.88rem] font-semibold leading-[1.35] text-text transition-colors duration-150 group-hover:text-accent">{newer.frontmatter.title}</span>
               </a>
             )}
             {older && (
-              <a href={older.path} class="sequence-card older">
-                <span class="sequence-dir">Older →</span>
-                <span class="sequence-title">{older.frontmatter.title}</span>
+              <a href={older.path} class="group flex flex-col gap-1 px-[1.15rem] py-[0.85rem] border border-border rounded-[0.65rem] bg-surface shadow-panel-sm no-underline transition duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-panel-md md:col-start-2 md:text-right md:items-end">
+                <span class="mono-reset text-[0.72rem] font-semibold uppercase tracking-[0.05em] text-muted transition-colors duration-150 group-hover:text-accent">Older →</span>
+                <span class="text-[0.88rem] font-semibold leading-[1.35] text-text transition-colors duration-150 group-hover:text-accent">{older.frontmatter.title}</span>
               </a>
             )}
           </nav>
@@ -322,7 +324,7 @@ const jsonLd = [
   const copyIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="13px" height="13px" fill="currentColor" aria-hidden="true" focusable="false"><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L384 95.9 384 320c0 8.8-7.2 16-16 16zM192 0C165.5 0 144 21.5 144 48l0 272c0 26.5 21.5 48 48 48l192 0c26.5 0 48-21.5 48-48l0-224c0-12.7-5.1-24.9-14.1-33.9L385.9 14.1C376.9 5.1 364.7 0 352 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></svg>`;
   const checkIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="13px" height="13px" fill="currentColor" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>`;
 
-  // Code blocks and tables are wrapped by rehypeArticleEnhancements at build
+  // Code blocks and tables are wrapped by articleEnhancementsPlugin at build
   // time; this script only wires behavior onto the statically rendered markup.
   document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
     const pre = block.querySelector('pre');

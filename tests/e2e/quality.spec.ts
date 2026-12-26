@@ -47,3 +47,45 @@ test('reduced motion removes smooth scrolling and transitions', async ({ page })
   expect(styles.scroll).toBe('auto');
   expect(Number.parseFloat(styles.progress)).toBeLessThanOrEqual(0.001);
 });
+
+test('Content-Security-Policy meta tag is present and triggers zero violations', async ({ page }) => {
+  const violations: Array<{ directive: string; blockedURI: string; sample: string }> = [];
+  await page.addInitScript(() => {
+    const win = window as unknown as { __cspViolations?: Array<{ directive: string; blockedURI: string; sample: string }> };
+    win.__cspViolations = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      win.__cspViolations?.push({
+        directive: event.violatedDirective,
+        blockedURI: event.blockedURI,
+        sample: event.sample,
+      });
+    });
+  });
+
+  const routesToCheck = ['/', '/projects/', '/articles/', '/resume/'];
+  if (publishedArticles.length > 0 && publishedArticles[0]) {
+    routesToCheck.push(publishedArticles[0].path);
+  }
+
+  for (const route of routesToCheck) {
+    await page.goto(route);
+    const cspMeta = page.locator('meta[http-equiv="content-security-policy"]');
+    await expect(cspMeta).toHaveCount(1);
+    const content = (await cspMeta.getAttribute('content')) ?? '';
+    expect(content).toContain("default-src 'self'");
+    expect(content).toContain("style-src-attr 'unsafe-inline'");
+
+    const themeToggle = page.locator('.theme-toggle').first();
+    if (await themeToggle.count()) {
+      await themeToggle.click();
+      await themeToggle.click();
+    }
+
+    const pageViolations = await page.evaluate(
+      () => (window as unknown as { __cspViolations?: Array<{ directive: string; blockedURI: string; sample: string }> }).__cspViolations ?? [],
+    );
+    violations.push(...pageViolations);
+  }
+
+  expect(violations, `CSP violations detected: ${JSON.stringify(violations)}`).toEqual([]);
+});

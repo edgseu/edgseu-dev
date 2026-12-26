@@ -24,37 +24,41 @@ const links = [
     current: pathname === '/articles/' ? ('page' as const) : ('location' as const),
   },
 ];
+const navLinkClass =
+  'px-3 py-[0.4rem] border border-transparent rounded-[0.45rem] text-muted text-[0.88rem] font-medium no-underline transition-colors duration-150 hover:text-text hover:bg-subtle aria-[current]:relative aria-[current]:text-text aria-[current]:bg-subtle aria-[current]:shadow-[inset_0_-2px_0_0_var(--accent)] aria-[current]:[font-variation-settings:"ROND"_20]';
+const actionButtonClass =
+  'inline-flex items-center justify-center gap-[0.45rem] border border-border rounded-[0.45rem] bg-surface text-muted text-[0.88rem] font-medium shadow-panel-sm cursor-pointer transition-colors duration-150 hover:border-accent';
 ---
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="wordmark font-mono" href="/" aria-label={profile.username}>
-      <BrandLogo size={32} decorative />
+<header class="site-header sticky z-20 top-0 border-b border-border bg-[color-mix(in_srgb,var(--canvas)_85%,transparent)] backdrop-blur-md backdrop-saturate-[180%] print:hidden">
+  <div class="header-inner container-shell flex items-center gap-4 min-h-[3.75rem]">
+    <a class="wordmark mono-reset inline-flex items-center gap-2 mr-auto text-text font-bold text-[1.35rem] leading-[1.2] tracking-[-0.005em] no-underline transition-colors duration-150 hover:text-accent-strong" href="/" aria-label={profile.username}>
+      <BrandLogo size={26} decorative />
       <span>{profile.username}</span>
     </a>
-    <nav class="desktop-nav" aria-label="Primary">
+    <nav class="desktop-nav hidden md:flex items-center gap-[0.35rem]" aria-label="Primary">
       {links.map((link) => (
-        <a href={link.href} data-section={link.section} aria-current={link.active ? link.current : undefined}>{link.label}</a>
+        <a class={navLinkClass} href={link.href} data-section={link.section} aria-current={link.active ? link.current : undefined}>{link.label}</a>
       ))}
-      <a href={`mailto:${profile.email}`}>Contact</a>
+      <a class={navLinkClass} href={`mailto:${profile.email}`}>Contact</a>
     </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Use light theme" title="Use light theme">
-        <span class="icon-sun" aria-hidden="true"><Icon name="sun" size={14} /></span>
-        <span class="icon-moon" aria-hidden="true"><Icon name="moon" size={14} /></span>
-        <span class="action-label">Light</span>
+    <div class="header-actions flex items-center gap-[0.35rem] print:hidden">
+      <button class={`theme-toggle ${actionButtonClass} size-[2.35rem] p-0 md:size-auto md:px-3 md:py-[0.4rem]`} type="button" aria-label="Use light theme" title="Use light theme">
+        <span class="icon-sun hidden dark:inline-flex items-center" aria-hidden="true"><Icon name="sun" size={14} /></span>
+        <span class="icon-moon hidden light:inline-flex items-center" aria-hidden="true"><Icon name="moon" size={14} /></span>
+        <span class="action-label hidden md:inline">Light</span>
       </button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <button class={`menu-toggle ${actionButtonClass} md:hidden h-[2.35rem] px-3 py-[0.4rem]`} type="button" aria-expanded="false" aria-controls="mobile-menu">
         <Icon name="bars" size={14} class="menu-icon" />
         <span>Menu</span>
       </button>
     </div>
   </div>
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Primary" hidden>
+  <nav id="mobile-menu" class="mobile-menu container-shell mb-3 p-2 border border-border rounded-panel bg-surface shadow-panel-md" aria-label="Primary" hidden>
     {links.map((link) => (
-      <a href={link.href} data-section={link.section} aria-current={link.active ? link.current : undefined}>{link.label}</a>
+      <a class={`block ${navLinkClass}`} href={link.href} data-section={link.section} aria-current={link.active ? link.current : undefined}>{link.label}</a>
     ))}
-    <a href={`mailto:${profile.email}`}>Contact</a>
+    <a class={`block ${navLinkClass}`} href={`mailto:${profile.email}`}>Contact</a>
   </nav>
 </header>
 
@@ -72,6 +76,8 @@ const links = [
     themeButton.title = label;
     const text = themeButton.querySelector<HTMLElement>('.action-label');
     if (text) text.textContent = useLight ? 'Light' : 'Dark';
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = useLight ? '#050709' : '#f9fafb';
   };
 
   const closeMenu = (restoreFocus = false) => {

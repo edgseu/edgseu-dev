@@ -3,23 +3,26 @@ import type { ArticleSeriesSummary } from '../lib/articles';
 
 interface Props {
   series: ArticleSeriesSummary[];
+  class?: string;
 }
 
-const { series } = Astro.props;
+const { series, class: className = '' } = Astro.props;
+const filterBtnClass =
+  'series-filter group flex items-center justify-between gap-2 w-full px-2 py-[0.35rem] border-0 rounded-[0.45rem] bg-transparent text-muted text-[0.82rem] leading-[1.35] text-left cursor-pointer transition-colors duration-150 hover:text-text hover:bg-[rgba(128,128,128,0.08)] aria-[pressed=true]:text-accent-strong aria-[pressed=true]:bg-[rgba(56,189,248,0.1)] aria-[pressed=true]:font-semibold';
 ---
 
 {series.length > 0 && (
-  <nav class="series-card" aria-label="Filter articles by series" data-series-rail>
-    <h2>Series</h2>
-    <button type="button" class="series-filter" data-series-filter="" aria-pressed="true">
+  <nav class={`series-card px-5 py-[1.1rem] border border-border rounded-xl bg-surface shadow-panel-sm ${className}`} aria-label="Filter articles by series" data-series-rail>
+    <h2 class="mono-reset m-0 mb-[0.65rem] text-xs text-muted uppercase tracking-[0.08em] font-semibold">Series</h2>
+    <button type="button" class={filterBtnClass} data-series-filter="" aria-pressed="true">
       <span>Show all</span>
     </button>
-    <ul class="series-list">
+    <ul class="grid gap-[0.3rem] mt-[0.3rem] mb-0 p-0 list-none">
       {series.map((entry) => (
         <li>
-          <button type="button" class="series-filter" data-series-filter={entry.slug} aria-pressed="false">
-            <span class="series-name">{entry.name}</span>
-            <span class="series-count">{entry.count}</span>
+          <button type="button" class={filterBtnClass} data-series-filter={entry.slug} aria-pressed="false">
+            <span class="series-name overflow-hidden text-ellipsis">{entry.name}</span>
+            <span class="mono-reset shrink-0 min-w-[1.4rem] px-[0.4rem] py-[0.05rem] rounded-pill border border-border text-muted text-[0.7rem] text-center group-aria-[pressed=true]:text-accent-strong group-aria-[pressed=true]:border-accent-strong">{entry.count}</span>
           </button>
         </li>
       ))}

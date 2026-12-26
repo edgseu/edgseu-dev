@@ -22,7 +22,7 @@
     "check:external": "tsx scripts/check-external-links.ts"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.2.4",
+    "@astrojs/markdown-satteri": "^0.3.8",
     "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@tailwindcss/vite": "4.3.3",

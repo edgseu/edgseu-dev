@@ -22,6 +22,7 @@ for (const route of routes) {
 test('first visit is dark and an explicit theme choice persists', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#050709');
   const darkLogo = await page.locator('header .wordmark svg.edgseu-logo').evaluate((el) => ({
     color: getComputedStyle(el).color,
     dot: getComputedStyle(document.documentElement).getPropertyValue('--logo-dot').trim().toUpperCase(),
@@ -30,6 +31,7 @@ test('first visit is dark and an explicit theme choice persists', async ({ page 
   await page.getByRole('button', { name: 'Use light theme' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f9fafb');
   await expect(page.getByRole('button', { name: 'Use dark theme' })).toBeVisible();
   const lightLogo = await page.locator('header .wordmark svg.edgseu-logo').evaluate((el) => ({
     color: getComputedStyle(el).color,

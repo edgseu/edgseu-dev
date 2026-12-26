@@ -84,3 +84,13 @@ test('compact Menu closes with Escape and restores trigger focus', async ({ page
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toBeFocused();
 });
+
+test('profile rail copy-email button copies address with accessible feedback', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const copyButton = page.locator('.profile-links .copy-email');
+  await expect(copyButton).toBeVisible();
+  await copyButton.click();
+  await expect(copyButton).toHaveAttribute('aria-label', 'Copied email address');
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(profile.email);
+});

@@ -9,13 +9,13 @@ const { publishedProjects } = await loadProjectCatalog();
 
 <BaseLayout
   title="Projects"
-  description={`Selected Cloud and DevSecOps projects by ${profile.name}, linked directly to their public repositories.`}
+  description={`Selected cloud security, platform engineering, and Linux systems projects by ${profile.name}, linked directly to their public repositories.`}
 >
-  <header class="page-header project-page-header">
-    <h1>Projects</h1>
-    <p>Curated public repositories covering cloud infrastructure, GitOps, security automation, and observability.</p>
+  <header class="max-w-[52rem] pt-6 md:pt-[3.75rem] pb-10">
+    <h1 class="heading-display m-0 mb-[0.65rem] text-[clamp(2.1rem,4.5vw,2.85rem)] font-bold tracking-[-0.02em] leading-[1.08] text-text">Projects</h1>
+    <p class="max-w-[46rem] m-0 text-muted text-[1.05rem] leading-[1.65] text-pretty">Curated public repositories covering cloud infrastructure, GitOps, security automation, observability, and Linux systems.</p>
   </header>
   <section aria-label="Published projects">
-    <div class="project-index-grid">{publishedProjects.map((project) => <ProjectCard project={project} headingLevel={2} />)}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1.15rem]">{publishedProjects.map((project) => <ProjectCard project={project} headingLevel={2} />)}</div>
   </section>
 </BaseLayout>

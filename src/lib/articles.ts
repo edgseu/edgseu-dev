@@ -63,6 +63,21 @@ export interface Article {
   headings: MarkdownInstance<ArticleFrontmatter>['getHeadings'] extends () => infer T ? T : never;
   outline: ArticleOutlineNode[];
   seriesPart?: number;
+  seriesTotal?: number;
+}
+
+const articleDateFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function formatArticleDate(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(isoDate);
+  if (!match) return isoDate;
+  const [, year, month, day] = match;
+  return articleDateFormatter.format(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))));
 }
 
 export interface ArticleSeriesSummary {
@@ -629,12 +644,14 @@ for (const article of loaded) {
   seriesGroups.set(groupSlug, group);
 }
 for (const group of seriesGroups.values()) {
+  const publishedCount = group.filter((article) => article.frontmatter.state === 'Published').length || group.length;
   if (group.every((article) => article.frontmatter.part !== undefined)) {
     for (const article of group) {
       const declared = article.frontmatter.part;
       if (declared !== undefined) {
         article.seriesPart = declared;
       }
+      article.seriesTotal = publishedCount;
     }
   } else {
     const ordered = group.toSorted((left, right) =>
@@ -642,6 +659,7 @@ for (const group of seriesGroups.values()) {
     );
     ordered.forEach((article, index) => {
       article.seriesPart = index + 1;
+      article.seriesTotal = publishedCount;
     });
   }
 }

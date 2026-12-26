@@ -5,22 +5,28 @@ interface Props {
   outline?: ArticleOutlineNode[];
   headings?: ArticleOutlineNode[];
   id?: string;
+  class?: string;
 }
 
-const { headings, outline, id } = Astro.props;
+const { headings, outline, id, class: className = '' } = Astro.props;
 const items = outline ?? headings ?? [];
 ---
 
-<nav class="article-outline" id={id} aria-label="On this page">
-  <h2>On this page</h2>
-  <div class="outline-list-wrap">
-    <div class="outline-progress-track" aria-hidden="true">
-      <div class="outline-progress-bar"></div>
+<nav class={`article-outline p-5 border border-border rounded-xl bg-surface shadow-panel-sm ${className}`} id={id} aria-label="On this page">
+  <h2 class="mono-reset m-0 mb-3 text-xs text-muted uppercase tracking-[0.08em] font-semibold">On this page</h2>
+  <div class="outline-list-wrap relative pl-[0.85rem]">
+    <div class="absolute top-1 left-0 bottom-1 w-0.5 bg-border rounded-pill overflow-hidden" aria-hidden="true">
+      <div class="outline-progress-bar w-full h-0 bg-accent rounded-pill transition-[height] duration-[60ms] ease-out shadow-[0_0_6px_rgba(56,189,248,0.4)]"></div>
     </div>
-    <ol>
+    <ol class="grid gap-1 m-0 p-0 list-none">
       {items.map((heading) => (
         <li data-depth={heading.depth}>
-          <a href={`#${heading.slug}`}>{heading.text}</a>
+          <a
+            href={`#${heading.slug}`}
+            class={`block py-1 pr-[0.4rem] text-muted text-[0.82rem] no-underline transition-colors duration-150 leading-[1.35] hover:text-text aria-[current=location]:text-accent-strong ${heading.depth === 3 ? 'pl-[0.9rem]' : 'pl-[0.4rem]'}`}
+          >
+            {heading.text}
+          </a>
         </li>
       ))}
     </ol>

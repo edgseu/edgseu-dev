@@ -16,24 +16,26 @@ const languages = (
 ).slice(0, 3);
 ---
 
-<article class={`project-card ${project.pinned ? 'is-pinned' : ''}`}>
+<article class="project-card group relative flex flex-col gap-[0.7rem] px-[1.35rem] py-5 border border-border rounded-squarcle bg-surface shadow-panel-sm transition duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-panel-md">
   {project.pinned && (
-    <span class="card-pinned-pill" aria-label="Pinned project">
+    <span class="card-pinned-pill mono-reset absolute top-[0.85rem] right-[0.85rem] z-[2] inline-flex items-center gap-[0.35rem] px-[0.55rem] py-[0.18rem] border border-warning-subtle rounded-pill bg-warning-subtle text-warning text-[0.72rem] font-medium tracking-[0.02em] leading-none select-none pointer-events-none print:hidden" aria-label="Pinned project">
       <Icon name="thumbtack" size={10} /> pinned
     </span>
   )}
-  <Heading>
-    <a href={project.url}>
-      {project.title} <Icon name="arrow-up-right-from-square" size={13} />
+  <Heading class={`m-0 text-[1.15rem] font-bold leading-[1.3] tracking-[-0.005em] ${project.pinned ? 'pr-[4.5rem]' : ''}`}>
+    <a href={project.url} class="text-text no-underline transition-colors duration-150 group-hover:text-accent after:content-[''] after:absolute after:inset-0 after:rounded-squarcle after:z-[1]">
+      {project.title}<Icon name="arrow-up-right-from-square" size={13} class="inline-block ml-[0.4rem] align-[-0.06em] text-muted transition duration-150 group-hover:text-accent group-hover:translate-x-px group-hover:-translate-y-px" />
     </a>
   </Heading>
-  <p>{project.summary}</p>
-  <ul class="tag-list" aria-label={`${project.title} technologies`}>
-    {project.tags.map((tag) => <li>{tag}</li>)}
+  <p class="m-0 text-text-secondary text-[0.92rem] leading-[1.55] text-pretty">{project.summary}</p>
+  <ul class="relative z-[2] flex flex-wrap gap-[0.4rem] m-0 p-0 list-none" aria-label={`${project.title} technologies`}>
+    {project.tags.map((tag) => (
+      <li class="mono-reset inline-flex items-center px-[0.55rem] py-[0.2rem] border border-border-subtle rounded-[0.35rem] bg-subtle text-text-secondary text-xs leading-[1.3]">{tag}</li>
+    ))}
   </ul>
   {languages.length > 0 && (
-    <footer class="project-card-meta">
-      <span class="meta-item"><Icon name="code" size={13} /> {languages.join(', ')}</span>
+    <footer class="mono-reset flex flex-wrap items-center justify-end gap-[0.85rem] mt-auto text-muted text-[0.78rem] text-right">
+      <span class="inline-flex items-center gap-[0.35rem]"><Icon name="code" size={13} /> {languages.join(', ')}</span>
     </footer>
   )}
 </article>

@@ -1,6 +1,6 @@
 ---
 title: "Resume"
-description: "Cloud and Platform engineer resume: Azure and AWS infrastructure, Terraform, Kubernetes, GitOps, CI/CD security, and Microsoft Sentinel."
+description: "Cloud & Platform Engineer resume: Azure and AWS infrastructure, Terraform, Kubernetes, GitOps, CI/CD security, Microsoft Sentinel, and Linux systems."
 ---
 
 <!-- original google docs link: https://docs.google.com/document/d/1ZrAldOszfPJDABMXIZNmIJjfPPc6Q0LtUNZALdv5lqI/export?format=pdf -->
