@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { profile } from '../data/profile';
 import '@fontsource-variable/google-sans-flex/rond.css';
@@ -94,8 +95,12 @@ Astro.csp?.insertScriptHash(themeInitHash);
     <main id="main-content" tabindex="-1" class="container-shell min-h-[70vh] print:w-full print:max-w-none print:m-0 print:p-0">
       <slot />
     </main>
-    <footer class="site-footer container-shell flex flex-col items-start md:flex-row md:justify-between md:items-center gap-4 mt-16 py-8 border-t border-border text-muted text-[0.85rem] print:hidden">
-      <p class="m-0 font-mono">© {new Date().getUTCFullYear()} {profile.username}</p>
+    <footer class="site-footer container-shell flex items-center mt-12 py-5 border-t border-border text-muted text-[0.82rem] print:hidden">
+      <p class="m-0 mono-reset inline-flex items-center gap-1.5 leading-none">
+        <Icon name="copyright" size={13} class="shrink-0" />
+        <span class="sr-only">© </span>
+        <span>{new Date().getUTCFullYear()} {profile.username}</span>
+      </p>
     </footer>
   </body>
 </html>
