@@ -34,10 +34,6 @@ export const profileSchema = z.object({
   email: z.email('must be a valid email address'),
   github: httpsUrl,
   linkedin: httpsUrl,
-  avatar: requiredText.refine(
-    (value) => value.startsWith('/') && !value.startsWith('//'),
-    'must be a root-relative path',
-  ),
   promptHost: requiredText,
   host: requiredText,
   resumeUrl: z.custom<string | null>(

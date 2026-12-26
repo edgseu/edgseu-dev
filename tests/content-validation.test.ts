@@ -275,7 +275,6 @@ test('invalid Profile schema reports actionable authoring boundaries', () => {
     email: 'not-an-email',
     github: 'relative/github',
     linkedin: 'https://www.linkedin.com/in/amanbs',
-    avatar: 'images/avatar.png',
     promptHost: 'cloud',
     host: 'cloud-node',
     resumeUrl: '',
@@ -290,7 +289,6 @@ test('invalid Profile schema reports actionable authoring boundaries', () => {
     const errorMap = result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n');
     assert.match(errorMap, /email: must be a valid email address/);
     assert.match(errorMap, /github: must be an absolute HTTPS URL/);
-    assert.match(errorMap, /avatar: must be a root-relative path/);
     assert.match(errorMap, /resumeUrl: must be null or an absolute HTTPS URL/);
     assert.match(errorMap, /focusAreas: must contain unique values/);
     assert.match(errorMap, /shortSkills: must contain at least one value/);
@@ -304,7 +302,6 @@ location: India
 email: amanb.singh21@gmail.com
 github: https://github.com/edgseu
 linkedin: https://www.linkedin.com/in/amanbs
-avatar: /images/avatar.png
 promptHost: cloud
 host: cloud-node
 resumeUrl: RESUME_URL

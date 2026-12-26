@@ -18,7 +18,6 @@ location: India
 email: fixture@example.com
 github: https://github.com/example
 linkedin: https://www.linkedin.com/in/example
-avatar: /images/avatar.png
 promptHost: cloud
 host: cloud-node
 resumeUrl: https://example.com/resume.pdf

@@ -184,7 +184,6 @@ location: Your location
 email: you@example.com
 github: https://github.com/your-account
 linkedin: https://linkedin.com/in/your-profile
-avatar: /images/avatar.png
 promptHost: cloud
 host: cloud-node
 resumeUrl: https://example.com/resume.pdf
@@ -219,9 +218,8 @@ Continue with your background, engineering focus, and current technical interest
 | `role` | Yes | Professional title; nonempty text. Used in the profile card, terminal, page description, and structured data. |
 | `location` | Yes | Display location; nonempty text. Also becomes the structured-data country value. |
 | `email` | Yes | Must be a valid email address. Used for `mailto:` links and terminal contact output. |
-| `github` | Yes | Absolute HTTPS URL. Used in the profile, footer, structured data, terminal, and external-link check. |
+| `github` | Yes | Absolute HTTPS URL. Used in the profile, structured data, terminal, and external-link check. |
 | `linkedin` | Yes | Absolute HTTPS URL. Used in the same public profile surfaces and external-link check. |
-| `avatar` | Yes | Root-relative path beginning with one `/`, for example `/images/avatar.png`. |
 | `promptHost` | Yes | Host text shown after `@` in the terminal prompt. |
 | `host` | Yes | Host value printed by the terminal’s `whoami` command. |
 | `resumeUrl` | Yes | Either an absolute HTTPS URL or YAML `null`. This is the PDF target for the Download action. Use `null` to hide both the rail link and the Download action. |
@@ -234,15 +232,11 @@ The schema is strict. Unknown keys fail validation instead of being silently ign
 
 The biography in `src/content/bio.md` must not be empty. It is rendered below the terminal. Keep the biography concise enough that selected projects and writing remain discoverable on the homepage.
 
-### Updating the avatar
+### Updating the brand logo and favicons
 
-1. Put the replacement image in `public/images/`.
-2. Prefer keeping the stable name `avatar.png`; replacing that file avoids changing profile data and cached references eventually expire.
-3. If the filename changes, update `avatar` in `src/content/metadata.yaml`.
-4. Keep the image optimized. The artifact gate rejects an initially loaded image larger than 200 KiB.
-5. Run `pnpm quality` to confirm the file exists in the built artifact and remains within the page budget.
-
-The rendered avatar is declared at 72 × 72 CSS pixels. Use a square source image to avoid awkward cropping or distortion.
+1. Edit `src/components/BrandLogo.astro` to change the inline SVG logo used in the header and terminal titlebar.
+2. Update `public/favicon.svg` and regenerate `public/favicon.png` and `public/apple-touch-icon.png` to match.
+3. Run `pnpm quality` to confirm all assets exist in the built artifact and remain within the page budget.
 
 ### The resume page and the PDF target
 
@@ -268,7 +262,7 @@ pnpm validate
 pnpm dev
 ```
 
-Inspect the profile rail, terminal `whoami`, terminal `skills`, contact output, footer, page title and description, avatar, resume rail link, `/resume/`, and both light and dark themes.
+Inspect the profile rail, terminal `whoami`, terminal `skills`, contact output, footer, page title and description, resume rail link, `/resume/`, and both light and dark themes.
 
 ## 5. Managing projects
 
@@ -481,7 +475,7 @@ Remove fields you do not need. `revisedAt`, `pinned`, `tags`, `aliases`, `series
 | `aliases` | Optional list of old article routes in exact `/articles/lowercase-kebab-case/` form. Keep an alias whenever a slug changes so old URLs keep working. |
 | `pinned` | Optional boolean. At most two published articles may be pinned. |
 | `series` | Optional nonempty plain text, 80 characters or fewer, without `#`, `<`, `>`, or a line break. Articles sharing a series name form one series and must spell the name identically. |
-| `part` | Optional positive integer (1 to 99), only meaningful with `series`. If any article of a series declares `part`, every member must, and parts must be unique within the series. When no member declares it, the card derives the part from publication order. Article cards lead their tag list with a `Series Part: N` pill. |
+| `part` | Optional positive integer (1 to 99), only meaningful with `series`. If any article of a series declares `part`, every member must, and parts must be unique within the series. When no member declares it, the card derives the part from publication order. Article cards lead their tag list with a `Part N of M` pill. |
 
 ### Series
 
@@ -491,7 +485,7 @@ Articles can belong to a named series by adding `series: <name>` to `metadata.ya
 - `/articles/?series=<slug>` deep-links (including browser back/forward) preselect that filter;
 - on an article page whose metadata declares a series, a small sticky card below the table of contents shows the series name and links back to the filtered index.
 
-Validation requires the same spelling for all articles of one series, so the card and rail always show one canonical name. Drafts participate in development previews the same way. Articles can declare `part: <n>` to pin their position; the article card then leads its tag list with a `Series Part: N` pill. When no member declares `part`, positions derive from publication order.
+Validation requires the same spelling for all articles of one series, so the card and rail always show one canonical name. Drafts participate in development previews the same way. Articles can declare `part: <n>` to pin their position; the article card then leads its tag list with a `Part N of M` pill. When no member declares `part`, positions derive from publication order.
 
 Use calendar dates deliberately. Do not update `publishedAt` when correcting an article. Add or update `revisedAt` only for a meaningful revision that readers should see.
 
@@ -689,7 +683,9 @@ Current public identity files are:
 | --- | --- |
 | `public/CNAME` | Tells GitHub Pages to serve the custom domain `edgseu.dev`. |
 | `public/robots.txt` | Search crawler policy and canonical sitemap declaration. |
-| `public/images/avatar.png` | Profile image. |
+| `public/favicon.svg` | Adaptive SVG favicon for light and dark browser chrome. |
+| `public/favicon.png` | Raster PNG favicon fallback (256 × 256). |
+| `public/apple-touch-icon.png` | Apple touch icon (180 × 180). |
 | `public/images/social-card.svg` | Default Open Graph and Twitter share image. |
 
 Files under `public/` are copied to the root of `dist/`. For example, `public/images/social-card.svg` becomes `/images/social-card.svg`.

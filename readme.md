@@ -1,6 +1,6 @@
 # edgseu.dev
 
-Personal portfolio and technical writing site for **Aman Bhushan Singh**, a Cloud Security & Operations Engineer working across cloud infrastructure, DevSecOps, GitOps, Kubernetes, observability, and software supply-chain security.
+Personal portfolio and technical writing site for **Aman Bhushan Singh**, a Cloud & Platform Engineer working across cloud infrastructure, GitOps, security automation, observability, and Linux systems.
 
 **Live site:** [edgseu.dev](https://edgseu.dev/)
 
@@ -30,7 +30,7 @@ The repository doubles as an implementation sample. It shows:
 | --- | --- |
 | Framework | [Astro](https://astro.build/) 7, static output |
 | Language | TypeScript 6 |
-| Styling | Tailwind CSS 4 through Vite, plus the site stylesheet |
+| Styling | Tailwind CSS 4 through Vite, with design tokens and prose styles in `src/styles/global.css` |
 | Fonts | Self-hosted Google Sans Flex and JetBrains Mono (Fontsource) |
 | Content | Markdown with GitHub Flavored Markdown |
 | Validation | Zod and shared in-process content validators |
@@ -49,7 +49,7 @@ The main content inputs are intentionally small and direct:
 - `src/content/projects.yaml`: curated project catalog
 - `src/content/articles/*/{metadata.yaml,index.md}`: draft and published articles with split metadata and body
 - `src/content/resume.md`: the resume page body, rendered at `/resume/`
-- `public/images/`: avatar and social assets
+- `public/`: favicons (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) and social card (`images/social-card.svg`)
 
 Everything else, including navigation, the profile rail, terminal commands, meta tags, sitemap, comments wiring, GitHub enrichment, and theme handling, adapts from those files.
 
@@ -63,7 +63,7 @@ This repository is designed so anyone can fork or clone it and make it their own
 4. **Projects catalog**: update `src/content/projects.yaml` with your own repositories, summaries, and tags.
 5. **Technical articles**: add articles under `src/content/articles/<slug>/` with `metadata.yaml` and `index.md`.
 6. **Resume**: update `src/content/resume.md` and point `resumeUrl` at your own PDF.
-7. **Avatar**: replace `public/images/avatar.png`.
+7. **Branding & icons**: update `src/components/BrandLogo.astro`, `public/favicon.svg`, `public/favicon.png`, `public/apple-touch-icon.png`, and `public/images/social-card.svg`.
 
 ## Run locally
 
