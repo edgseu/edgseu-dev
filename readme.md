@@ -101,7 +101,7 @@ pnpm check:external    # Review owner-approved external destinations
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/site.yml` carries no quality logic. On a push to `main` it installs dependencies, builds the site, and deploys `dist/` through GitHub Pages to [edgseu.dev](https://edgseu.dev/). Because the pre-commit hook already gated every commit, deployment follows a push that is known good.
+The GitHub Actions workflow in `.github/workflows/site.yml` carries no quality logic. `main` is branch-protected, so deployments follow a merged pull request rather than a direct push. On merge to `main` it installs dependencies, builds the site, and deploys `dist/` through GitHub Pages to [edgseu.dev](https://edgseu.dev/). Because the pre-commit hook already gated every commit, deployment follows a push that is known good.
 
 Article comments (giscus) activate when the `GISCUS_REPO_ID` and `GISCUS_CATEGORY_ID` repository variables are set and mapped by the workflow.
 

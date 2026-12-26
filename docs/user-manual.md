@@ -824,26 +824,31 @@ Keep the DNS provider name, account recovery method, registrar renewal status, a
 
 ### Normal release
 
-1. Make the change and commit; the pre-commit hook runs the full gate and blocks bad commits.
-2. Push to `main` (or push a branch and merge it; merging is a fast-forward the hook already gated).
-3. Let the deploy workflow build and publish.
-4. Open the production route and verify the expected content.
-5. For a new article, verify its sitemap entry and discussion section.
+The `main` branch is protected by the GitHub `Protect main` ruleset (direct pushes, force-pushes, and branch deletion are blocked). Ship every change through a pull request:
+
+1. Create a branch from an up-to-date `main`: `git checkout -b <type>/<short-slug>`.
+2. Make the change and commit on the branch (`.githooks/pre-commit` runs `pnpm quality` and blocks bad commits).
+3. Push the branch and open a pull request: `git push -u origin <branch>` then `gh pr create`.
+4. Squash-merge the pull request (`gh pr merge <pr> --squash --delete-branch`) and sync local `main` (`git checkout main && git pull --ff-only`).
+5. Let the deploy workflow build and publish.
+6. Open the production route and verify the expected content.
+7. For a new article, verify its sitemap entry and discussion section.
 
 Do not upload files to GitHub Pages manually. The deployed artifact should always be reproducible from `main`.
 
 ### Rollback
 
-Use a revert rather than editing generated files:
+Use a revert on a branch rather than editing generated files:
 
 ```bash
 git switch main
 git pull --ff-only
+git checkout -b revert/<short-slug>
 git revert <bad-commit-sha>
-git push origin main
+git push -u origin revert/<short-slug>
 ```
 
-The revert commit re-runs the pre-commit gate, and the push deploys the reverted state. If the bad change came through a pull request, GitHub’s **Revert** button can create the equivalent revert branch and pull request.
+The revert commit re-runs the pre-commit gate. Open a pull request for the revert branch and merge it into `main` to deploy the reverted state. If the bad change came through a pull request, GitHub's **Revert** button can create the equivalent revert branch and pull request.
 
 For an urgent content-only withdrawal:
 
@@ -978,7 +983,11 @@ pnpm build
 pnpm test:e2e
 ```
 
-Also check whether another process occupies port 4321. Playwright reuses an existing server at that URL during local runs (the deployment workflow builds fresh), so an unrelated or stale local server can produce confusing results.
+Also check whether another process occupies port 4321. Playwright reuses an existing server at that URL during local runs (`reuseExistingServer: !process.env.CI`). Leaving `pnpm dev` (`astro dev`) running on port 4321 causes Playwright to reuse the dev server and fail `tests/e2e/homepage.spec.ts` because the Astro dev toolbar injects an extra `Menu` button. Stop `astro dev` (`pnpm exec astro dev stop`) before running `pnpm test:e2e`, `pnpm quality`, or `git commit`.
+
+### CSP violation in E2E tests
+
+`astro.config.ts` enables Astro's built-in `security.csp` (`SHA-256`), and `tests/e2e/quality.spec.ts` fails on any `securitypolicyviolation` event. Any new `<script is:inline>` must register its SHA-256 hash via `Astro.csp?.insertScriptHash(...)`, as `src/layouts/BaseLayout.astro` does for `themeInitScript`.
 
 ### Content validation rejects an article image
 
